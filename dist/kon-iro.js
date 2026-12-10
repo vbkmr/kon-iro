@@ -28,7 +28,7 @@ export const palette = {
   suo: { hex: "#9e3d3f", kanji: "蘇芳", romaji: "suō" },
   akane: { hex: "#b7282e", kanji: "茜色", romaji: "akane-iro" },
   nibi: { hex: "#5e5d56", kanji: "鈍色", romaji: "nibi-iro" },
-} as const;
+};
 
 /** Semantic color tokens per theme. */
 export const color = {
@@ -66,21 +66,23 @@ export const color = {
     danger: "#b7282e",
     focus: "#6a5d21",
   },
-} as const;
+};
 
+/** Font stacks (names only — fonts are not bundled; see README → Fonts). */
 export const font = {
-  jp: '"Shippori Mincho", serif',
-  sans: '"Zen Kaku Gothic New", system-ui, sans-serif',
-  mono: '"JetBrains Mono", ui-monospace, monospace',
-} as const;
+  jp: "\"Shippori Mincho\", serif",
+  sans: "\"Zen Kaku Gothic New\", system-ui, sans-serif",
+  mono: "\"JetBrains Mono\", ui-monospace, monospace",
+};
 
-export const radius = { sm: "10px", md: "14px", lg: "26px" } as const;
+/** Corner radii. */
+export const radius = { sm: "10px", md: "14px", lg: "26px" };
 
+/** Durations and easing. */
 export const motion = {
   rise: "550ms",
   fade: "400ms",
   ease: "cubic-bezier(0.25, 0.1, 0.25, 1)",
-} as const;
+};
 
-export type ThemeName = keyof typeof color;
 export default { palette, color, font, radius, motion };

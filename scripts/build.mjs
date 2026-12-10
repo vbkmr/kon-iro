@@ -6,8 +6,12 @@
  * W3C DTCG token files stay portable to Style Dictionary / native targets later.
  *
  * Outputs:
- *   dist/kon-iro.css  — CSS custom properties, dark 紺 (default) + light 和紙
- *   dist/kon-iro.ts   — typed token object
+ *   dist/kon-iro.css  — CSS custom properties, dark 紺 (default) + light 和紙.
+ *                       The light semantic block is written twice (explicit
+ *                       [data-theme="washi"] and the OS-preference media query)
+ *                       from the same token set, so the two can never diverge.
+ *   dist/kon-iro.js   — token object as plain ESM (no TypeScript loader needed)
+ *   dist/kon-iro.d.ts — matching literal types for the token object
  *
  * Run: `npm run build`.  Do not hand-edit the generated files; edit /tokens.
  */
@@ -121,62 +125,108 @@ ${semanticBlock(light, "    ")}
 `;
 };
 
-// ── TS ────────────────────────────────────────────────────────────────
-const tsObj = (set) =>
-  Object.entries(set)
-    .map(([k, t]) => `    ${camel(k)}: "${hexVal(t.$value)}",`)
-    .join("\n");
+// ── JS + .d.ts ──────────────────────────────────────────────────────────
+// The token object ships as plain ESM JavaScript plus a matching declaration
+// file, so it works in Node and any bundler without a TypeScript-aware loader.
+// Both files are emitted from the same data, so their values can't drift.
+const IDENT = /^[A-Za-z_$][\w$]*$/;
+const key = (k) => (IDENT.test(k) ? k : JSON.stringify(k));
 
-const buildTs = () => {
+/** Plain data for the token object (camelCase keys, resolved hex values). */
+const tokenData = () => {
   const f = base.font, r = base.radius, mo = base.motion;
-  const paletteEntries = Object.entries(palette)
-    .map(([k, t]) => {
-      const x = t.$extensions?.["kon-iro"] ?? {};
-      return `  ${camel(k)}: { hex: "${t.$value}", kanji: "${x.kanji ?? ""}", romaji: "${x.romaji ?? ""}" },`;
-    })
-    .join("\n");
+  const semantic = (set) =>
+    Object.fromEntries(Object.entries(set).map(([k, t]) => [camel(k), hexVal(t.$value)]));
+  return {
+    palette: Object.fromEntries(
+      Object.entries(palette).map(([k, t]) => {
+        const x = t.$extensions?.["kon-iro"] ?? {};
+        return [camel(k), { hex: t.$value, kanji: x.kanji ?? "", romaji: x.romaji ?? "" }];
+      }),
+    ),
+    color: { kon: semantic(dark), washi: semantic(light) },
+    font: {
+      jp: fontFamily(f.family.jp.$value),
+      sans: fontFamily(f.family.sans.$value),
+      mono: fontFamily(f.family.mono.$value),
+    },
+    radius: { sm: r.sm.$value, md: r.md.$value, lg: r.lg.$value },
+    motion: { rise: mo.rise.$value, fade: mo.fade.$value, ease: cubic(mo.ease.$value) },
+  };
+};
 
-  return `/**
+/**
+ * Serialize a token value as a JS literal (mode "js") or as a readonly literal
+ * type (mode "dts"). Objects nest one entry per line; `flat` objects (palette
+ * entries, radius) stay on one line, as in the hand-written original.
+ */
+const serialize = (v, mode, ind = "", flat = (o) => false) => {
+  if (typeof v !== "object") return JSON.stringify(v);
+  const ro = mode === "dts" ? "readonly " : "";
+  const sep = mode === "dts" ? ";" : ",";
+  const entries = Object.entries(v);
+  if (flat(v)) {
+    const inner = entries.map(([k, x]) => `${ro}${key(k)}: ${serialize(x, mode)}`).join(`${sep} `);
+    return `{ ${inner}${mode === "dts" ? ";" : ""} }`;
+  }
+  const next = ind + "  ";
+  const rows = entries.map(([k, x]) => `${next}${ro}${key(k)}: ${serialize(x, mode, next, flat)}${sep}`);
+  return `{\n${rows.join("\n")}\n${ind}}`;
+};
+const isLeafRecord = (o) => Object.values(o).every((x) => typeof x !== "object") && "hex" in o;
+
+const DOCS = {
+  palette: "Raw 和色 palette — name → { hex, kanji, romaji }.",
+  color: "Semantic color tokens per theme.",
+  font: "Font stacks (names only — fonts are not bundled; see README → Fonts).",
+  radius: "Corner radii.",
+  motion: "Durations and easing.",
+};
+
+const HEADER = `/**
  * kon-iro 紺色 — design tokens as a typed object.
  * GENERATED from /tokens by scripts/build.mjs — do not edit by hand.
  * Use for JS-in-CSS, React Native, charts, or anywhere CSS vars don't reach.
  */
+`;
 
-/** Raw 和色 palette — name → { hex, kanji, romaji }. */
-export const palette = {
-${paletteEntries}
-} as const;
+const buildJs = () => {
+  const data = tokenData();
+  const flat = (o) => isLeafRecord(o) || o === data.radius;
+  const decls = Object.entries(data)
+    .map(([name, v]) => `/** ${DOCS[name]} */\nexport const ${name} = ${serialize(v, "js", "", flat)};`)
+    .join("\n\n");
+  return `${HEADER}
+${decls}
 
-/** Semantic color tokens per theme. */
-export const color = {
-  kon: {
-${tsObj(dark)}
-  },
-  washi: {
-${tsObj(light)}
-  },
-} as const;
+export default { palette, color, font, radius, motion };
+`;
+};
 
-export const font = {
-  jp: '${fontFamily(f.family.jp.$value)}',
-  sans: '${fontFamily(f.family.sans.$value)}',
-  mono: '${fontFamily(f.family.mono.$value)}',
-} as const;
-
-export const radius = { sm: "${r.sm.$value}", md: "${r.md.$value}", lg: "${r.lg.$value}" } as const;
-
-export const motion = {
-  rise: "${mo.rise.$value}",
-  fade: "${mo.fade.$value}",
-  ease: "${cubic(mo.ease.$value)}",
-} as const;
+const buildDts = () => {
+  const data = tokenData();
+  const flat = (o) => isLeafRecord(o) || o === data.radius;
+  const decls = Object.entries(data)
+    .map(([name, v]) => `/** ${DOCS[name]} */\nexport declare const ${name}: ${serialize(v, "dts", "", flat)};`)
+    .join("\n\n");
+  return `${HEADER}
+${decls}
 
 export type ThemeName = keyof typeof color;
-export default { palette, color, font, radius, motion };
+
+declare const _default: {
+  palette: typeof palette;
+  color: typeof color;
+  font: typeof font;
+  radius: typeof radius;
+  motion: typeof motion;
+};
+export default _default;
 `;
 };
 
 // ── write ───────────────────────────────────────────────────────────────
 writeFileSync(join(root, "dist/kon-iro.css"), buildCss());
-writeFileSync(join(root, "dist/kon-iro.ts"), buildTs());
-console.log("built dist/kon-iro.css and dist/kon-iro.ts from /tokens");
+writeFileSync(join(root, "dist/kon-iro.js"), buildJs());
+writeFileSync(join(root, "dist/kon-iro.d.ts"), buildDts());
+console.log("built dist/kon-iro.css, dist/kon-iro.js and dist/kon-iro.d.ts from /tokens");
