@@ -49,9 +49,40 @@ or automatically from the OS preference.
 | 浅葱色 | asagi-iro | `#5bb7c0` | headings / info |
 | 萌黄 | moegi | `#aacf53` | strong / success |
 | 退紅 | taikō | `#f0937a` | warm accent |
+| 韓紅 | karakurenai | `#e95464` | danger / error |
+| 藍鼠 | ainezu | `#6c848d` | strong line: form controls, UI boundaries (both themes) |
 
 Light-theme accents are deepened cousins of the same hues (媚茶 / 納戸色 / 千歳緑 /
-蘇芳), all meeting **WCAG AA** on paper so text stays legible.
+蘇芳 / 茜色 `#b7282e` for danger), all meeting **WCAG AA** on paper so text stays legible.
+
+## Semantic tokens
+
+What apps consume. Each resolves to a different 和色 per theme; contrast is the
+WCAG ratio on `--kon-bg` / `--kon-surface` (checked by `npm run check:contrast`).
+
+| token | use | 紺 `kon` | 和紙 `washi` | contrast (kon · washi) |
+|---|---|---|---|---|
+| `--kon-bg` | page ground | 鉄紺 `#0b1430` | 生成り `#efe7d3` | — |
+| `--kon-surface` | card / surface | 紺 `#11213f` | 白練 `#f7f1e1` | — |
+| `--kon-surface-raised` | raised panel | 紺青 `#16274d` | `#fdfaf1` | — |
+| `--kon-line` | decorative hairlines, dividers | 藍墨 `#2b3e68` | 砂色 `#dcd0b4` | 1.7 / 1.5 · 1.2 / 1.4 (decorative, no minimum) |
+| `--kon-line-strong` | **form-control borders, UI boundaries** | 藍鼠 `#6c848d` | 藍鼠 `#6c848d` | 4.6 / 4.1 · 3.2 / 3.5 (≥ 3, WCAG 1.4.11) |
+| `--kon-text` | body text | 練色 `#f0e8d6` | 鉄紺 `#0b1430` | 14.9 / 13.1 · 14.7 / 16.1 |
+| `--kon-text-muted` | meta / muted | 銀鼠 `#a9adb0` | 鈍色 `#5e5d56` | 8.0 / 7.1 · 5.4 / 5.9 |
+| `--kon-link` | links / readings | 珊瑚色 `#f5b1aa` | 蘇芳 `#9e3d3f` | 10.2 / 9.0 · 5.3 / 5.8 |
+| `--kon-accent` | primary accent | 山吹色 `#f8b500` | 媚茶 `#6a5d21` | 10.0 / 8.8 · 5.3 / 5.8 |
+| `--kon-on-accent` | **text / icons on an accent fill** | 鉄紺 `#0b1430` | 白練 `#f7f1e1` | 10.0 · 5.8 (on `--kon-accent`) |
+| `--kon-info` | headings / informational | 浅葱色 `#5bb7c0` | 納戸色 `#1f6f78` | 7.8 / 6.8 · 4.7 / 5.2 |
+| `--kon-success` | strong / success | 萌黄 `#aacf53` | 千歳緑 `#316745` | 10.2 / 9.0 · 5.4 / 5.9 |
+| `--kon-warm` | warm literal accent | 退紅 `#f0937a` | 蘇芳 `#9e3d3f` | 7.9 / 7.0 · 5.3 / 5.8 |
+| `--kon-danger` | **errors, destructive actions** | 韓紅 `#e95464` | 茜色 `#b7282e` | 5.1 / 4.5 · 5.1 / 5.5 |
+| `--kon-focus` | focus ring | 山吹色 `#f8b500` | 媚茶 `#6a5d21` | 10.0 / 8.8 · 5.3 / 5.8 |
+
+- Use `--kon-line` for dividers only; inputs, checkboxes, switches and other
+  controls whose edge must be seen take `--kon-line-strong`.
+- `--kon-danger` on 紺 clears 4.5 on `--kon-bg` and `--kon-surface` but is 4.1 on
+  `--kon-surface-raised`: for small danger text on raised panels (menus,
+  popovers), pair it with an icon or use a bolder/larger size.
 
 ## Type
 
@@ -59,8 +90,9 @@ Light-theme accents are deepened cousins of the same hues (媚茶 / 納戸色 / 
 - **ゴシック — Zen Kaku Gothic New** (sans): UI text
 - **JetBrains Mono**: labels, meta, readings
 
-Fonts are referenced, not bundled. Shippori Mincho & Zen Kaku Gothic New are
-[OFL](https://fonts.google.com/); JetBrains Mono is Apache-2.0.
+Fonts are referenced, not bundled: `--kon-font-*` name the families, and your
+app loads them (see [Fonts](#fonts) below). Shippori Mincho & Zen Kaku Gothic New
+are [OFL](https://fonts.google.com/); JetBrains Mono is OFL too.
 
 ---
 
@@ -117,7 +149,88 @@ Import `kon-iro/css` once so the variables (and theme switching) exist.
 ```ts
 import { color, palette } from "kon-iro";
 color.kon.accent;        // "#f8b500"
+color.washi.danger;      // "#b7282e"
 palette.kon.kanji;       // "紺"
+```
+
+Plain ESM (`dist/kon-iro.js`) with literal types (`dist/kon-iro.d.ts`), so it
+works in Node and any bundler without a TypeScript loader. The raw DTCG files are
+importable too: `import palette from "kon-iro/tokens/palette.json" with { type: "json" }`.
+
+---
+
+## Fonts
+
+kon-iro names three families but ships no font files, so you choose how to load
+them. Self-hosting is recommended: no third-party request, and you control the
+weight of the download.
+
+### Latin: Fontsource
+
+```sh
+npm install @fontsource/shippori-mincho @fontsource/zen-kaku-gothic-new @fontsource/jetbrains-mono
+```
+
+```css
+@import "kon-iro/css";
+
+/* Latin subsets only, the weights you actually use (~20–30 KiB each). */
+@import "@fontsource/zen-kaku-gothic-new/latin-400.css";
+@import "@fontsource/zen-kaku-gothic-new/latin-700.css";
+@import "@fontsource/shippori-mincho/latin-600.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+```
+
+Import the per-subset files (`latin-400.css`) rather than the package root: the
+root CSS pulls in every subset, and for the Japanese fonts that means about a
+hundred `@font-face` rules per weight in render-blocking CSS.
+
+### Japanese: subset to the characters you use
+
+The full Japanese fonts are 1–1.4 MB per weight. If your UI's Japanese text is
+fixed (brand name, labels, theme names like 紺 / 和紙), subset the fonts to just
+those characters at build time, e.g. with [`subset-font`](https://www.npmjs.com/package/subset-font):
+
+```js
+// scripts/subset-fonts.mjs — run before dev/build; commit the output
+import { readFile, writeFile } from "node:fs/promises";
+import subsetFont from "subset-font";
+
+// Collect the Japanese characters from your source files (kana, kanji, full-width).
+const JP = /[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/gu;
+const source = await readFile("src/App.tsx", "utf8"); // walk your src/ tree here
+const text = [...new Set(source.match(JP))].join("");
+
+const full = await readFile(
+  "node_modules/@fontsource/shippori-mincho/files/shippori-mincho-japanese-600-normal.woff2",
+);
+await writeFile("src/fonts/shippori-mincho-jp-600.woff2", await subsetFont(full, text, { targetFormat: "woff2" }));
+```
+
+```css
+@font-face {
+  font-family: "Shippori Mincho";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/shippori-mincho-jp-600.woff2") format("woff2");
+  unicode-range: U+7D3A, U+8272; /* only the characters in the subset, e.g. 紺 色 */
+}
+```
+
+A handful of characters comes to 2–3 KiB per font. Japanese text that isn't in the
+subset (user content, for example) falls back glyph by glyph to the next font in
+the kon-iro stack (`serif` / `system-ui`), which covers Japanese on every major
+OS. If your Japanese text is dynamic, use Fontsource's `japanese-*` CSS instead:
+it is split into `unicode-range` chunks, so browsers only fetch what they render.
+
+### Or: Google Fonts
+
+Quickest for prototypes (this is what the live palette page uses):
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" />
 ```
 
 ---
@@ -130,10 +243,13 @@ tokens/        ← source of truth (W3C DTCG JSON)
   semantic.dark    · 紺  theme: bg / surface / text / accent … → palette
   semantic.light   · 和紙 theme
   base.json        · type, space, radius, motion
-scripts/build.mjs ← dependency-free generator (tokens → dist)
+scripts/
+  build.mjs          ← dependency-free generator (tokens → dist)
+  check-contrast.mjs ← WCAG guard for the key semantic pairs (npm run check:contrast)
 dist/          ← GENERATED, what npm publishes (do not hand-edit)
   kon-iro.css      · CSS variables, both themes, zero-build
-  kon-iro.ts       · typed token object
+  kon-iro.js       · token object, plain ESM
+  kon-iro.d.ts     · its literal types
   tailwind-preset  · utility mapping → the CSS vars (hand-maintained)
 docs/index.html ← live palette showcase (published to GitHub Pages)
 ```
@@ -149,14 +265,16 @@ consume — so the look can evolve without breaking anything downstream.
 
 `tokens/` is the single source of truth. `npm run build` runs
 `scripts/build.mjs` (Node built-ins only — no dependencies) to regenerate
-`dist/kon-iro.css` and `dist/kon-iro.ts`. The DTCG token files stay portable, so
+`dist/kon-iro.css`, `dist/kon-iro.js` and `dist/kon-iro.d.ts`. CI
+(`.github/workflows/ci.yml`) fails if `dist/` is stale or if
+`npm run check:contrast` finds a pair below WCAG AA (text 4.5, UI boundaries 3.0). The DTCG token files stay portable, so
 they can also feed Style Dictionary or native targets (SwiftUI / Compose /
 React Native) later.
 
 ## Roadmap
 
 - [x] Generate `dist/` from `tokens/` (dependency-free `scripts/build.mjs`)
-- [ ] WCAG AA contrast audit for every text/accent-on-ground pairing
+- [x] WCAG AA contrast audit for every text/accent-on-ground pairing (`npm run check:contrast`)
 - [ ] Native token outputs (SwiftUI, Compose, React Native)
 - [ ] Optional headless components
 - [ ] Publish `0.1.0` to npm
