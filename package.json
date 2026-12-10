@@ -35,6 +35,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "prepublishOnly": "npm run build"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "prepublishOnly": "npm run build && npm run check:contrast"
   }
 }

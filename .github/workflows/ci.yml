@@ -1,0 +1,45 @@
+name: CI
+
+# Guards every push and pull request:
+#   • dist/ is in sync with /tokens (the generator is the single source of truth)
+#   • the key semantic color pairs meet WCAG contrast (scripts/check-contrast.mjs)
+#   • the package entry points resolve in plain Node (no TypeScript loader)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build from tokens
+        run: npm run build
+
+      - name: dist/ is up to date with tokens/
+        run: git diff --exit-code -- dist/ || (echo "::error::dist/ is stale — run npm run build and commit" && exit 1)
+
+      - name: Contrast guard (WCAG)
+        run: npm run check:contrast
+
+      - name: Entry points resolve in plain Node
+        run: |
+          node --input-type=module -e "
+            const m = await import('kon-iro');
+            if (!m.color.kon.danger || !m.default.palette) throw new Error('bad exports');
+            await import('kon-iro/tokens/palette.json', { with: { type: 'json' } });
+            const { createRequire } = await import('node:module');
+            const require = createRequire(import.meta.url);
+            for (const s of ['kon-iro/css', 'kon-iro/tailwind']) require.resolve(s);
+            console.log('entry points ok');
+          "
