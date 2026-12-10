@@ -1,0 +1,202 @@
+<!doctype html>
+<!--
+  kon-iro evidence panel — one version × one theme.
+  ?v=before → kon-iro 0.1.0 (kon-iro-0.1.0.css, a verbatim copy of main's dist/)
+  ?v=after  → this branch (../../dist/kon-iro.css)
+  ?theme=kon|washi
+  Shown side by side by index.html. Every ratio is measured at runtime from the
+  colors the loaded stylesheet actually resolves to.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kon-iro evidence panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Pick the stylesheet + theme before first paint.
+      const q = new URLSearchParams(location.search);
+      window.V = q.get("v") === "before" ? "before" : "after";
+      document.documentElement.dataset.theme = q.get("theme") === "washi" ? "washi" : "kon";
+      document.write(
+        `<link rel="stylesheet" href="${V === "before" ? "./kon-iro-0.1.0.css" : "../../dist/kon-iro.css"}">`,
+      );
+    </script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--kon-bg);
+        color: var(--kon-text);
+        font-family: var(--kon-font-sans);
+        padding: 22px 24px 26px;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* The three roles under test. 0.1.0 had no tokens for them, so the
+         "before" column uses what apps reached for. */
+      :root[data-v="before"] { --x-danger: var(--kon-wa-suo); --x-on-accent: var(--kon-bg); --x-control: var(--kon-line); }
+      :root[data-v="after"]  { --x-danger: var(--kon-danger); --x-on-accent: var(--kon-on-accent); --x-control: var(--kon-line-strong); }
+
+      .ver { font-family: var(--kon-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kon-accent); margin: 0; }
+      h1 { font-family: var(--kon-font-jp); font-size: 26px; margin: 4px 0 2px; font-weight: 600; }
+      .sub { font-family: var(--kon-font-mono); font-size: 11.5px; color: var(--kon-text-muted); margin: 0 0 16px; }
+      h2 { font-family: var(--kon-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kon-info); margin: 20px 0 8px; font-weight: 500; }
+
+      .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .sw { background: var(--kon-surface); border: 1px solid var(--kon-line); border-radius: var(--kon-radius-sm); overflow: hidden; }
+      .sw .chip { height: 42px; }
+      .sw .chip.missing {
+        background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--kon-text-muted) 28%, transparent) 7px 8px);
+        display: grid; place-items: center; font-family: var(--kon-font-mono); font-size: 11px; color: var(--kon-text-muted);
+      }
+      .sw .meta { padding: 7px 9px 8px; font-family: var(--kon-font-mono); font-size: 11px; line-height: 1.45; }
+      .sw .meta b { font-weight: 500; color: var(--kon-text); }
+      .sw .meta span { color: var(--kon-text-muted); display: block; }
+
+      .card { background: var(--kon-surface); border: 1px solid var(--kon-line); border-radius: var(--kon-radius-md); padding: 14px 16px; }
+      .stack > * + * { margin-top: 12px; }
+      .field label { display: block; font-size: 13px; margin-bottom: 5px; }
+      .field input {
+        width: 100%; font: inherit; font-size: 14px; padding: 8px 10px;
+        color: var(--kon-text); background: transparent;
+        border: 1px solid var(--x-control); border-radius: 8px; outline: none;
+      }
+      .field input::placeholder { color: var(--kon-text-muted); }
+      .field input.invalid { border-color: var(--x-danger); }
+      .err { color: var(--x-danger); font-size: 13px; margin-top: 5px; display: flex; gap: 6px; align-items: baseline; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .btn { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; }
+      .btn-primary { background: var(--kon-accent); color: var(--x-on-accent); }
+      .btn-danger { background: transparent; color: var(--x-danger); border-color: var(--x-danger); }
+      .btn-ghost { background: transparent; color: var(--kon-text); border-color: var(--x-control); }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .on-bg { padding: 2px 0; }
+      .tag { font-family: var(--kon-font-mono); font-size: 10.5px; color: var(--kon-text-muted); margin-bottom: 6px; }
+
+      table { width: 100%; border-collapse: collapse; font-family: var(--kon-font-mono); font-size: 11.5px; }
+      th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--kon-line); white-space: nowrap; }
+      th { color: var(--kon-text-muted); font-weight: 400; }
+      td.n { text-align: right; }
+      .pass { color: var(--kon-success); font-weight: 500; }
+      .fail { color: var(--kon-text); background: color-mix(in srgb, #e95464 32%, transparent); font-weight: 500; border-radius: 4px; padding: 1px 5px; }
+      code { font-family: var(--kon-font-mono); font-size: 0.92em; }
+    </style>
+  </head>
+  <body>
+    <p class="ver" id="ver"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+
+    <h2>New semantic tokens</h2>
+    <div class="swatches" id="swatches"></div>
+
+    <h2>Form on the page ground (<code>--kon-bg</code>)</h2>
+    <div class="on-bg stack">
+      <div class="field">
+        <label for="a1">Amount</label>
+        <input id="a1" class="invalid" value="-40" />
+        <div class="err">⚠ Amount must be greater than 0.</div>
+      </div>
+      <div class="field">
+        <label for="a2">Note</label>
+        <input id="a2" placeholder="Dinner at 吉野家" />
+      </div>
+    </div>
+
+    <h2>Dialog on a surface (<code>--kon-surface</code>)</h2>
+    <div class="card stack">
+      <div style="font-weight:500">Delete this group?</div>
+      <div class="err" style="margin-top:4px">This removes 12 expenses and can't be undone.</div>
+      <div class="field">
+        <label for="a3">Type the group name to confirm</label>
+        <input id="a3" placeholder="京都 trip" />
+      </div>
+      <div class="row">
+        <button class="btn btn-primary">Save changes</button>
+        <button class="btn btn-danger">Delete group</button>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+
+    <h2>Measured contrast (WCAG 2.x)</h2>
+    <table>
+      <thead><tr><th>pair</th><th>colors</th><th class="n">ratio</th><th class="n">min</th><th>result</th></tr></thead>
+      <tbody id="checks"></tbody>
+    </table>
+
+    <script>
+      const html = document.documentElement;
+      html.dataset.v = V;
+      const theme = html.dataset.theme;
+      const THEME = { kon: "紺 kon · dark", washi: "和紙 washi · light" }[theme];
+      document.getElementById("ver").textContent = V === "before" ? "before · kon-iro 0.1.0 (main)" : "after · kon-iro 0.2.0 (this branch)";
+      document.getElementById("title").textContent = THEME;
+      document.getElementById("sub").textContent = V === "before"
+        ? "danger → --kon-wa-suo · on accent → --kon-bg · inputs → --kon-line"
+        : "danger → --kon-danger · on accent → --kon-on-accent · inputs → --kon-line-strong";
+
+      // Resolve any CSS color expression to "#rrggbb" through a probe element.
+      const probe = document.createElement("div");
+      probe.style.display = "none";
+      document.body.appendChild(probe);
+      const hex = (expr) => {
+        probe.style.color = "";
+        probe.style.color = expr;
+        const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
+        if (!m || !expr) return null;
+        return "#" + m.slice(0, 3).map((n) => Math.round(+n).toString(16).padStart(2, "0")).join("");
+      };
+      const defined = (name) => getComputedStyle(html).getPropertyValue(name).trim() !== "";
+
+      const ch = (c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+      const lum = (h) => { const n = parseInt(h.slice(1), 16); return 0.2126 * ch(n >> 16) + 0.7152 * ch((n >> 8) & 255) + 0.0722 * ch(n & 255); };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+      // ── swatches for the three new tokens ─────────────────────────
+      const NEW = [
+        ["--kon-danger", "danger / error"],
+        ["--kon-on-accent", "text on accent"],
+        ["--kon-line-strong", "control borders"],
+      ];
+      document.getElementById("swatches").innerHTML = NEW.map(([name, role]) => {
+        if (!defined(name)) {
+          return `<div class="sw"><div class="chip missing">not defined</div>
+            <div class="meta"><b>${name}</b><span>${role}</span></div></div>`;
+        }
+        const h = hex(`var(${name})`);
+        return `<div class="sw"><div class="chip" style="background:${h}"></div>
+          <div class="meta"><b>${name}</b><span>${h} · ${role}</span></div></div>`;
+      }).join("");
+
+      // ── contrast checks, using exactly what the sample UI above uses ─
+      const label = {
+        before: { danger: "--kon-wa-suo", onAccent: "--kon-bg", control: "--kon-line" },
+        after: { danger: "--kon-danger", onAccent: "--kon-on-accent", control: "--kon-line-strong" },
+      }[V];
+      const CHECKS = [
+        [label.danger, "--kon-bg", "var(--x-danger)", "var(--kon-bg)", 4.5],
+        [label.danger, "--kon-surface", "var(--x-danger)", "var(--kon-surface)", 4.5],
+        [label.onAccent, "--kon-accent", "var(--x-on-accent)", "var(--kon-accent)", 4.5],
+        [label.control, "--kon-bg", "var(--x-control)", "var(--kon-bg)", 3.0],
+        [label.control, "--kon-surface", "var(--x-control)", "var(--kon-surface)", 3.0],
+      ];
+      const results = [];
+      document.getElementById("checks").innerHTML = CHECKS.map(([fgName, bgName, fg, bg, min]) => {
+        const a = hex(fg), b = hex(bg), r = ratio(a, b), ok = r >= min;
+        results.push({ v: V, theme, pair: `${fgName} on ${bgName}`, fg: a, bg: b, ratio: +r.toFixed(2), min, pass: ok });
+        return `<tr><td>${fgName} on ${bgName}</td><td>${a} / ${b}</td><td class="n">${r.toFixed(2)}</td>
+          <td class="n">${min.toFixed(1)}</td><td><span class="${ok ? "pass" : "fail"}">${ok ? "pass" : "FAIL"}</span></td></tr>`;
+      }).join("");
+      window.RESULTS = results;
+
+      // Signal readiness (after webfonts) to index.html / the screenshot tool.
+      const done = () => { html.dataset.ready = "1"; parent?.postMessage?.({ type: "kon-evidence-ready" }, "*"); };
+      Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]).then(() => setTimeout(done, 50));
+    </script>
+  </body>
+</html>
