@@ -77,6 +77,7 @@
       .card .accent { color: var(--kon-accent); font-weight: 700; }
       .card .success { color: var(--kon-success); font-weight: 600; }
       .card .warm { color: var(--kon-warm); }
+      .card .danger { color: var(--kon-danger); font-weight: 600; }
       .type-row { border-top: 1px solid var(--kon-line); padding: 1rem 0; }
       .type-row:first-child { border-top: 0; }
       .type-row .label { font-family: var(--kon-font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kon-text-muted); }
@@ -122,7 +123,7 @@
       <div class="swatches" id="semantic"></div>
 
       <h2>和色 palette</h2>
-      <p class="section-note">The raw cultural layer — 17 traditional colors, each kept with its kanji &amp; romaji.</p>
+      <p class="section-note">The raw cultural layer — 20 traditional colors, each kept with its kanji &amp; romaji.</p>
       <div class="swatches" id="palette"></div>
 
       <h2>Semantic preview</h2>
@@ -130,7 +131,8 @@
         <p style="margin:0">Body text in <strong>練色</strong> on a raised panel. Here is a
           <a href="#">link</a>, an <span class="accent">accent in 山吹色</span>,
           a <span class="success">success in 萌黄</span>, and a
-          <span class="warm">warm 退紅</span> note — all from the semantic tokens above.</p>
+          <span class="warm">warm 退紅</span> note, and a
+          <span class="danger">danger in 韓紅</span> error — all from the semantic tokens above.</p>
       </div>
 
       <h2>Type</h2>
@@ -160,7 +162,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script type="module">
-      // 17 raw 和色, each [kanji, romaji, css-var, role]. Hex is read from the
+      // 20 raw 和色, each [kanji, romaji, css-var, role]. Hex is read from the
       // loaded dist stylesheet at runtime, so it is always the final /dist value.
       const PALETTE = [
         ["鉄紺", "tetsukon", "--kon-wa-kon-deep", "page ground (dark)"],
@@ -174,11 +176,14 @@
         ["浅葱色", "asagi-iro", "--kon-wa-asagi", "headings / info"],
         ["萌黄", "moegi", "--kon-wa-moegi", "strong / success"],
         ["退紅", "taikō", "--kon-wa-hitan", "warm accent"],
+        ["韓紅", "karakurenai", "--kon-wa-karakurenai", "danger (dark)"],
+        ["藍鼠", "ainezu", "--kon-wa-ainezu", "strong line / controls"],
         ["生成り", "kinari", "--kon-wa-washi", "page ground (light)"],
         ["媚茶", "kobicha", "--kon-wa-kobicha", "accent (light)"],
         ["納戸色", "nando-iro", "--kon-wa-nando", "info (light)"],
         ["千歳緑", "chitose-midori", "--kon-wa-chitose", "success (light)"],
         ["蘇芳", "suō", "--kon-wa-suo", "link / warm (light)"],
+        ["茜色", "akane-iro", "--kon-wa-akane", "danger (light)"],
         ["鈍色", "nibi-iro", "--kon-wa-nibi", "muted (light)"],
       ];
 
@@ -188,13 +193,16 @@
         ["surface", "--kon-surface"],
         ["raised", "--kon-surface-raised"],
         ["line", "--kon-line"],
+        ["line strong", "--kon-line-strong"],
         ["text", "--kon-text"],
         ["text muted", "--kon-text-muted"],
         ["link", "--kon-link"],
         ["accent", "--kon-accent"],
+        ["on accent", "--kon-on-accent"],
         ["info", "--kon-info"],
         ["success", "--kon-success"],
         ["warm", "--kon-warm"],
+        ["danger", "--kon-danger"],
         ["focus", "--kon-focus"],
       ];
 

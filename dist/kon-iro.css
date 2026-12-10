@@ -20,6 +20,8 @@
   --kon-wa-asagi:        #5bb7c0; /* 浅葱色 asagi-iro */
   --kon-wa-moegi:        #aacf53; /* 萌黄 moegi */
   --kon-wa-hitan:        #f0937a; /* 退紅 taikō */
+  --kon-wa-karakurenai:  #e95464; /* 韓紅 karakurenai */
+  --kon-wa-ainezu:       #6c848d; /* 藍鼠 ainezu */
   --kon-wa-washi:        #efe7d3; /* 生成り kinari */
   --kon-wa-washi-raised: #f7f1e1; /* 白練 shironeri */
   --kon-wa-washi-line:   #dcd0b4; /* 砂色 suna-iro */
@@ -27,6 +29,7 @@
   --kon-wa-nando:        #1f6f78; /* 納戸色 nando-iro */
   --kon-wa-chitose:      #316745; /* 千歳緑 chitose-midori */
   --kon-wa-suo:          #9e3d3f; /* 蘇芳 suō */
+  --kon-wa-akane:        #b7282e; /* 茜色 akane-iro */
   --kon-wa-nibi:         #5e5d56; /* 鈍色 nibi-iro */
 
   /* ── type ─────────────────────────────────────────────────── */
@@ -68,13 +71,16 @@
   --kon-surface:         var(--kon-wa-kon);
   --kon-surface-raised:  var(--kon-wa-kon-panel);
   --kon-line:            var(--kon-wa-kon-line);
+  --kon-line-strong:     var(--kon-wa-ainezu);
   --kon-text:            var(--kon-wa-neri);
   --kon-text-muted:      var(--kon-wa-ginnezu);
   --kon-link:            var(--kon-wa-sango);
   --kon-accent:          var(--kon-wa-yamabuki);
+  --kon-on-accent:       var(--kon-wa-kon-deep);
   --kon-info:            var(--kon-wa-asagi);
   --kon-success:         var(--kon-wa-moegi);
   --kon-warm:            var(--kon-wa-hitan);
+  --kon-danger:          var(--kon-wa-karakurenai);
   --kon-focus:           var(--kon-wa-yamabuki);
   color-scheme: dark;
 }
@@ -85,13 +91,16 @@
   --kon-surface:         var(--kon-wa-washi-raised);
   --kon-surface-raised:  #fdfaf1;
   --kon-line:            var(--kon-wa-washi-line);
+  --kon-line-strong:     var(--kon-wa-ainezu);
   --kon-text:            var(--kon-wa-kon-deep);
   --kon-text-muted:      var(--kon-wa-nibi);
   --kon-link:            var(--kon-wa-suo);
   --kon-accent:          var(--kon-wa-kobicha);
+  --kon-on-accent:       var(--kon-wa-washi-raised);
   --kon-info:            var(--kon-wa-nando);
   --kon-success:         var(--kon-wa-chitose);
   --kon-warm:            var(--kon-wa-suo);
+  --kon-danger:          var(--kon-wa-akane);
   --kon-focus:           var(--kon-wa-kobicha);
   color-scheme: light;
 }
@@ -103,13 +112,16 @@
     --kon-surface:         var(--kon-wa-washi-raised);
     --kon-surface-raised:  #fdfaf1;
     --kon-line:            var(--kon-wa-washi-line);
+    --kon-line-strong:     var(--kon-wa-ainezu);
     --kon-text:            var(--kon-wa-kon-deep);
     --kon-text-muted:      var(--kon-wa-nibi);
     --kon-link:            var(--kon-wa-suo);
     --kon-accent:          var(--kon-wa-kobicha);
+    --kon-on-accent:       var(--kon-wa-washi-raised);
     --kon-info:            var(--kon-wa-nando);
     --kon-success:         var(--kon-wa-chitose);
     --kon-warm:            var(--kon-wa-suo);
+    --kon-danger:          var(--kon-wa-akane);
     --kon-focus:           var(--kon-wa-kobicha);
     color-scheme: light;
   }
