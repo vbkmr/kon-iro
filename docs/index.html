@@ -19,11 +19,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <!-- Final colors come straight from /dist (CI assembles dist/ next to this page). -->
     <link rel="stylesheet" href="../dist/kon-iro.css" />
+    <!-- Opt-in neubrutal style, shown in the section of the same name. -->
+    <link rel="stylesheet" href="../dist/neubrutal.css" />
     <style>
       * { box-sizing: border-box; }
       body {
@@ -99,6 +101,11 @@
       @media (prefers-reduced-motion: reduce) {
         *, body, .swatch, .toast { transition: none !important; }
       }
+      .nb-demo { margin-bottom: 8px; }
+      .nb-echo { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; }
+      .nb-card { padding: 20px; display: grid; gap: 10px; max-width: 520px; }
+      .nb-label { font-size: 0.85rem; color: var(--kon-text-muted); }
+      .nb-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     </style>
   </head>
   <body>
@@ -133,6 +140,24 @@
           a <span class="success">success in 萌黄</span>, and a
           <span class="warm">warm 退紅</span> note, and a
           <span class="danger">danger in 韓紅</span> error — all from the semantic tokens above.</p>
+      </div>
+
+      <h2>Neubrutal style · opt-in</h2>
+      <p class="section-note">
+        <code>kon-iro/neubrutal.css</code> with <code>data-kon-style="neubrutal"</code>: ink outlines,
+        hard shadows and stacked type. Toggle the theme: bold on 和紙, calm on 紺.
+      </p>
+      <div data-kon-style="neubrutal" class="nb-demo">
+        <h3 class="nb-echo" data-kon-echo="紺色 kon-iro">紺色 kon-iro</h3>
+        <div class="kon-nb-card nb-card">
+          <label class="nb-label" for="nb-name">Name</label>
+          <input class="kon-nb-input" id="nb-name" value="Rent" />
+          <div class="nb-row">
+            <button class="kon-nb-button kon-nb-button-primary" type="button">Save</button>
+            <button class="kon-nb-button" type="button">Cancel</button>
+            <span class="kon-nb-badge">monthly</span>
+          </div>
+        </div>
       </div>
 
       <h2>Type</h2>

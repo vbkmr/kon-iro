@@ -205,7 +205,37 @@ ink on bg / surface, and on-fill on fill; `npm run check:contrast` gates them.
 The premise behind each value is in
 [design tokens: the neubrutal tier](docs/design-tokens.md#the-neubrutal-tier-030).
 
-Classes: `.kon-nb-card`, `.kon-nb-button` (+ `.kon-nb-button-primary`),
+### With shadcn/ui
+
+`kon-iro/neubrutal-shadcn.css` applies the same look to stock shadcn/ui
+components through their `data-slot` and `data-variant` attributes, so you
+don't edit the component files:
+
+```css
+/* your global CSS, after Tailwind and your shadcn → kon-iro variable mapping */
+@import "kon-iro/css";
+@import "kon-iro/neubrutal.css";
+@import "kon-iro/neubrutal-shadcn.css";
+```
+
+```html
+<html data-kon-style="neubrutal">
+```
+
+- Put the attribute on `<html>`: menus, dialogs and toasts render in portals
+  outside your app's container.
+- Import it **unlayered** (not inside `@layer`). Unlayered rules beat Tailwind's
+  utilities layer, which is how it replaces shadcn's `ring-*` and `shadow-*`.
+- Covered: card, dialog, alert dialog, sheet, button (default, outline,
+  secondary and destructive get the outline and shadow; ghost and link stay
+  flat), input, textarea, select trigger, dropdown / context / menubar menus,
+  popover, select content, hover card, badge, avatar and Sonner toasts.
+- Primary buttons use `--kon-nb-fill`. Map `--primary` to it too if you want
+  `text-primary` and other primary utilities to match.
+
+### Classes
+
+`.kon-nb-card`, `.kon-nb-button` (+ `.kon-nb-button-primary`),
 `.kon-nb-input`, `.kon-nb-badge`, `.kon-nb-heading`, and `[data-kon-echo]` for
 stacked type. They're wrapped in `:where()`, so one class of your own overrides
 them. Use the style on cards, buttons, headings and empty states; keep long
@@ -298,6 +328,7 @@ tokens/        ← source of truth (W3C DTCG JSON)
   neubrutal.json   · opt-in neubrutal style, per theme
 styles/
   neubrutal.css    · hand-written neubrutal component classes
+  neubrutal-shadcn.css · the shadcn/ui adapter (copied to dist/)
 scripts/
   build.mjs          ← dependency-free generator (tokens → dist)
   check-contrast.mjs ← WCAG guard for the key semantic pairs (npm run check:contrast)
@@ -306,6 +337,7 @@ dist/          ← GENERATED, what npm publishes (do not hand-edit)
   kon-iro.js       · token object, plain ESM
   kon-iro.d.ts     · its literal types
   neubrutal.css    · --kon-nb-* variables per theme + styles/neubrutal.css
+  neubrutal-shadcn.css · shadcn/ui adapter for the neubrutal style
   tailwind-preset  · utility mapping → the CSS vars (hand-maintained)
 docs/index.html ← live palette showcase (published to GitHub Pages)
 ```

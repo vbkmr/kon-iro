@@ -16,6 +16,8 @@
  *                       theme (same three blocks as above, scoped to
  *                       [data-kon-style="neubrutal"]) followed by the
  *                       hand-written component classes in styles/neubrutal.css
+ *   dist/neubrutal-shadcn.css — styles/neubrutal-shadcn.css with a header: the
+ *                       neubrutal look for stock shadcn/ui components
  *
  * Run: `npm run build`.  Do not hand-edit the generated files; edit /tokens.
  */
@@ -199,6 +201,17 @@ ${nbDerived("    ")}
 ${rules}`;
 };
 
+const buildShadcnCss = () => `/*!
+ * kon-iro 紺色 — neubrutal style · shadcn/ui adapter (opt-in).
+ * Load after kon-iro/css and kon-iro/neubrutal.css, unlayered, and set
+ * data-kon-style="neubrutal" on <html>.
+ *
+ * Copied from /styles/neubrutal-shadcn.css by scripts/build.mjs — do not edit by hand.
+ * https://github.com/vbkmr/kon-iro  ·  MIT
+ */
+
+${readFileSync(join(root, "styles/neubrutal-shadcn.css"), "utf8")}`;
+
 // ── JS + .d.ts ──────────────────────────────────────────────────────────
 // The token object ships as plain ESM JavaScript plus a matching declaration
 // file, so it works in Node and any bundler without a TypeScript-aware loader.
@@ -304,4 +317,5 @@ writeFileSync(join(root, "dist/kon-iro.css"), buildCss());
 writeFileSync(join(root, "dist/kon-iro.js"), buildJs());
 writeFileSync(join(root, "dist/kon-iro.d.ts"), buildDts());
 writeFileSync(join(root, "dist/neubrutal.css"), buildNeubrutalCss());
-console.log("built dist/kon-iro.css, dist/kon-iro.js, dist/kon-iro.d.ts and dist/neubrutal.css from /tokens");
+writeFileSync(join(root, "dist/neubrutal-shadcn.css"), buildShadcnCss());
+console.log("built dist/kon-iro.css, kon-iro.js, kon-iro.d.ts, neubrutal.css and neubrutal-shadcn.css");

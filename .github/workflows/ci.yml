@@ -40,6 +40,6 @@ jobs:
             await import('kon-iro/tokens/palette.json', { with: { type: 'json' } });
             const { createRequire } = await import('node:module');
             const require = createRequire(import.meta.url);
-            for (const s of ['kon-iro/css', 'kon-iro/neubrutal.css', 'kon-iro/tailwind']) require.resolve(s);
+            for (const s of ['kon-iro/css', 'kon-iro/neubrutal.css', 'kon-iro/neubrutal-shadcn.css', 'kon-iro/tailwind']) require.resolve(s);
             console.log('entry points ok');
           "
