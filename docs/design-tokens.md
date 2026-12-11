@@ -126,3 +126,65 @@ leans green next to 萌黄) and 黄橡 kitsurubami (quietest, but muddy as a fil
 **Compatibility.** The value of an existing token changed, which is the one
 non-additive change in 0.2.0. `--kon-wa-yamabuki` is still in the palette for
 apps that want the old yellow, as `--kon-accent: var(--kon-wa-yamabuki)`.
+
+## The neubrutal tier (0.3.0)
+
+An opt-in third tier, `--kon-nb-*`, shipped as `kon-iro/neubrutal.css` and
+turned on with `data-kon-style="neubrutal"`.
+
+### Premise
+
+**A look, not a role.** Neubrutalism (ink outlines, hard unblurred offset
+shadows, sticker fills, stacked headlines) is a *style* layered on the
+semantic tokens: it changes how surfaces and controls are drawn, not what
+the colors mean. So it gets its own tier and its own file instead of new
+semantic tokens, and apps that don't load it look exactly as before
+(the additive rule).
+
+**Bold on paper, calm on indigo.** The style is ink on paper by nature, and
+和紙 already is ink on paper: 鉄紺 outlines and shadows read crisply on 生成り.
+On 紺, a hard black shadow disappears into the ground, and a light one turns
+every card into a bright frame, which is the "one thing outshouts the
+palette" problem again (rule 6). So the same tokens carry different
+strengths per theme: washi gets the full look, kon gets thin 藍鼠 outlines and
+no hard shadows. An app turns the style on once and both themes stay right.
+
+**The outline is the boundary, not the fill.** On washi the primary fill is
+黄土, brighter than the washi accent 媚茶. That's safe because a 2px ink outline
+separates the button from the paper, so the fill doesn't need contrast with
+the ground; only its label does, and `--kon-nb-on-fill` on `--kon-nb-fill` is
+6.44.
+
+**Motion you can feel, and can turn off.** Buttons lift slightly on hover and
+press into their shadow on click, so the hard shadow reads as physical
+depth. `prefers-reduced-motion` turns the movement off.
+
+**Loud elements, used sparingly.** Outlines and shadows on every row of a
+long list are tiring to read. Use the style on cards, buttons, headings and
+empty states, and keep lists and tables plain inside the cards. Echo type is
+for hero text only.
+
+### Description
+
+| token | what it is | 紺 kon | 和紙 washi | why |
+|---|---|---|---|---|
+| `--kon-nb-ink` | outline and shadow color | 藍鼠 `#6c848d` | 鉄紺 `#0b1430` | the darkest ink on paper; on indigo, the strong line so outlines stay quiet (≥ 3:1 both) |
+| `--kon-nb-line` | outline width | `1px` | `2px` | thick enough to read as drawn on washi, a hairline on kon |
+| `--kon-nb-offset` | hard shadow offset: cards, dialogs | `0` | `5px` | the depth of a card lifted off the paper; none on kon |
+| `--kon-nb-offset-sm` | hard shadow offset: buttons, menus, toasts | `0` | `3px` | smaller parts sit lower |
+| `--kon-nb-lift` | button rise on hover | `0` | `1px` | a hint, not a jump |
+| `--kon-nb-press` | button sink when pressed | `1px` | `3px` | on washi the button lands exactly in its shadow |
+| `--kon-nb-fill` | primary button fill | 黄土 `#c39143` | 黄土 `#c39143` | one sticker color across themes |
+| `--kon-nb-on-fill` | label on the fill | 鉄紺 `#0b1430` | 鉄紺 `#0b1430` | 6.44, gated by the contrast check |
+| `--kon-nb-echo-face` | front letters of echo type | 黄土 | 白練 `#f7f1e1` | paper letters outlined in ink on washi; plain accent text on kon |
+| `--kon-nb-echo-stroke` | outline on echo letters | `0` | `2px` | |
+| `--kon-nb-echo-depth` | offset per echo copy | `0` | `0.06em` | in `em` so it scales with the heading; `0` hides the copies on kon |
+| `--kon-nb-font-heading` | heading font | Shippori Mincho | Zen Kaku Gothic New | heavy gothic matches the drawn look on paper; kon keeps its mincho |
+
+Derived, so apps don't assemble them: `--kon-nb-shadow`, `--kon-nb-shadow-sm`,
+`--kon-nb-shadow-hover` (offset plus lift) and `--kon-nb-focus`, a double ring
+(a gap in the ground color, then `--kon-focus`) that stays visible next to a
+hard shadow.
+
+The contrast check gates `--kon-nb-on-fill` on `--kon-nb-fill` (≥ 4.5) and
+`--kon-nb-ink` on bg and surface (≥ 3.0) in both themes.

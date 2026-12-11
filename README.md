@@ -202,6 +202,8 @@ when none is set), so there is nothing extra to toggle.
 Derived for you: `--kon-nb-shadow`, `--kon-nb-shadow-sm`, `--kon-nb-shadow-hover`
 and `--kon-nb-focus` (a double ring: ground gap, then `--kon-focus`). Ratios are
 ink on bg / surface, and on-fill on fill; `npm run check:contrast` gates them.
+The premise behind each value is in
+[design tokens: the neubrutal tier](docs/design-tokens.md#the-neubrutal-tier-030).
 
 Classes: `.kon-nb-card`, `.kon-nb-button` (+ `.kon-nb-button-primary`),
 `.kon-nb-input`, `.kon-nb-badge`, `.kon-nb-heading`, and `[data-kon-echo]` for
