@@ -162,6 +162,53 @@ importable too: `import palette from "kon-iro/tokens/palette.json" with { type: 
 
 ---
 
+## Neubrutal style (opt-in)
+
+An optional second look: ink outlines, hard unblurred offset shadows, sticker
+fills and stacked (echo) headlines. It is bold on 和紙 washi and stays calm on
+紺 kon, where hard shadows would turn every card into a bright frame. Plain
+kon-iro is unchanged unless you load it.
+
+```js
+import "kon-iro/css";
+import "kon-iro/neubrutal.css"; // after kon-iro/css
+```
+
+```html
+<html data-kon-style="neubrutal">   <!-- or on any container -->
+  <div class="kon-nb-card">
+    <h1 class="kon-nb-heading" data-kon-echo="紺色">紺色</h1>
+    <input class="kon-nb-input" />
+    <button class="kon-nb-button kon-nb-button-primary">Save</button>
+    <button class="kon-nb-button">Cancel</button>
+    <span class="kon-nb-badge">monthly</span>
+  </div>
+</html>
+```
+
+It follows the same theme switching as `kon-iro/css` (`data-theme`, or the OS
+when none is set), so there is nothing extra to toggle.
+
+| `--kon-nb-*` | 紺 kon | 和紙 washi |
+|---|---|---|
+| `ink` (outline + shadow) | 藍鼠 `#6c848d` (4.6 / 4.1) | 鉄紺 `#0b1430` (14.7 / 16.1) |
+| `line` (outline width) | `1px` | `2px` |
+| `offset` / `offset-sm` (hard shadow) | `0` / `0` (none) | `5px` / `3px` |
+| `lift` / `press` (button hover / press) | `0` / `1px` | `1px` / `3px` |
+| `fill` / `on-fill` (primary button) | 黄土 / 鉄紺 (6.4) | 黄土 / 鉄紺 (6.4) |
+| `echo-face`, `echo-stroke`, `echo-depth` | 黄土, `0`, `0` (plain text) | 白練, `2px`, `0.06em` |
+| `font-heading` | Shippori Mincho | Zen Kaku Gothic New |
+
+Derived for you: `--kon-nb-shadow`, `--kon-nb-shadow-sm`, `--kon-nb-shadow-hover`
+and `--kon-nb-focus` (a double ring: ground gap, then `--kon-focus`). Ratios are
+ink on bg / surface, and on-fill on fill; `npm run check:contrast` gates them.
+
+Classes: `.kon-nb-card`, `.kon-nb-button` (+ `.kon-nb-button-primary`),
+`.kon-nb-input`, `.kon-nb-badge`, `.kon-nb-heading`, and `[data-kon-echo]` for
+stacked type. They're wrapped in `:where()`, so one class of your own overrides
+them. Use the style on cards, buttons, headings and empty states; keep long
+lists and tables plain inside cards. Echo type is for hero text only.
+
 ## Fonts
 
 kon-iro names three families but ships no font files, so you choose how to load
@@ -246,6 +293,9 @@ tokens/        ← source of truth (W3C DTCG JSON)
   semantic.dark    · 紺  theme: bg / surface / text / accent … → palette
   semantic.light   · 和紙 theme
   base.json        · type, space, radius, motion
+  neubrutal.json   · opt-in neubrutal style, per theme
+styles/
+  neubrutal.css    · hand-written neubrutal component classes
 scripts/
   build.mjs          ← dependency-free generator (tokens → dist)
   check-contrast.mjs ← WCAG guard for the key semantic pairs (npm run check:contrast)
@@ -253,6 +303,7 @@ dist/          ← GENERATED, what npm publishes (do not hand-edit)
   kon-iro.css      · CSS variables, both themes, zero-build
   kon-iro.js       · token object, plain ESM
   kon-iro.d.ts     · its literal types
+  neubrutal.css    · --kon-nb-* variables per theme + styles/neubrutal.css
   tailwind-preset  · utility mapping → the CSS vars (hand-maintained)
 docs/index.html ← live palette showcase (published to GitHub Pages)
 ```
@@ -268,7 +319,7 @@ consume — so the look can evolve without breaking anything downstream.
 
 `tokens/` is the single source of truth. `npm run build` runs
 `scripts/build.mjs` (Node built-ins only — no dependencies) to regenerate
-`dist/kon-iro.css`, `dist/kon-iro.js` and `dist/kon-iro.d.ts`. CI
+`dist/kon-iro.css`, `dist/kon-iro.js`, `dist/kon-iro.d.ts` and `dist/neubrutal.css`. CI
 (`.github/workflows/ci.yml`) fails if `dist/` is stale or if
 `npm run check:contrast` finds a pair below WCAG AA (text 4.5, UI boundaries 3.0). The DTCG token files stay portable, so
 they can also feed Style Dictionary or native targets (SwiftUI / Compose /
@@ -279,6 +330,7 @@ React Native) later.
 - [x] Generate `dist/` from `tokens/` (dependency-free `scripts/build.mjs`)
 - [x] WCAG AA contrast audit for every text/accent-on-ground pairing (`npm run check:contrast`)
 - [ ] Native token outputs (SwiftUI, Compose, React Native)
+- [x] Opt-in neubrutal style (`kon-iro/neubrutal.css`)
 - [ ] Optional headless components
 - [ ] Publish `0.1.0` to npm
 

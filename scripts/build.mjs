@@ -12,6 +12,10 @@
  *                       from the same token set, so the two can never diverge.
  *   dist/kon-iro.js   — token object as plain ESM (no TypeScript loader needed)
  *   dist/kon-iro.d.ts — matching literal types for the token object
+ *   dist/neubrutal.css — the opt-in neubrutal style: --kon-nb-* variables per
+ *                       theme (same three blocks as above, scoped to
+ *                       [data-kon-style="neubrutal"]) followed by the
+ *                       hand-written component classes in styles/neubrutal.css
  *
  * Run: `npm run build`.  Do not hand-edit the generated files; edit /tokens.
  */
@@ -26,6 +30,7 @@ const palette = read("tokens/palette.json").color.palette;
 const dark = read("tokens/semantic.dark.json").color;
 const light = read("tokens/semantic.light.json").color;
 const base = read("tokens/base.json");
+const neubrutal = read("tokens/neubrutal.json").neubrutal;
 
 // ── helpers ────────────────────────────────────────────────────────────
 const ALIAS = /^\{color\.palette\.([\w-]+)\}$/;
@@ -123,6 +128,75 @@ ${semanticBlock(light, "    ")}
   }
 }
 `;
+};
+
+// ── neubrutal.css ───────────────────────────────────────────────────────
+// Per-theme --kon-nb-* values, written into the same three theme blocks as
+// kon-iro.css (default kon, explicit washi, OS-preference washi) but scoped to
+// [data-kon-style="neubrutal"] on the root or a container, and to a
+// [data-theme="washi"] container inside a neubrutal root.
+const FONT_ALIAS = /^\{font\.family\.(jp|sans|mono)\}$/;
+const nbVal = (v) => {
+  const f = FONT_ALIAS.exec(v);
+  return f ? `var(--kon-font-${f[1]})` : cssVal(v);
+};
+const nbBlock = (set, ind) =>
+  Object.entries(set)
+    .map(([k, t]) => line(`--kon-nb-${k}`, nbVal(t.$value), ind))
+    .join("\n");
+const NB = '[data-kon-style="neubrutal"]';
+// Derived values go in every block: a var() resolves where it is declared, so a
+// washi container must re-derive its shadows from its own ink.
+const nbDerived = (ind) =>
+  [
+    ["--kon-nb-shadow", "var(--kon-nb-offset) var(--kon-nb-offset) 0 var(--kon-nb-ink)"],
+    ["--kon-nb-shadow-sm", "var(--kon-nb-offset-sm) var(--kon-nb-offset-sm) 0 var(--kon-nb-ink)"],
+    ["--kon-nb-shadow-hover", "calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) 0 var(--kon-nb-ink)"],
+    ["--kon-nb-focus", "0 0 0 3px var(--kon-bg), 0 0 0 6px var(--kon-focus)"],
+  ]
+    .map(([k, v]) => line(k, v, ind))
+    .join("\n");
+const OS_LIGHT = ':root:not([data-theme="kon"]):not([data-theme="washi"])';
+
+const buildNeubrutalCss = () => {
+  for (const name of Object.keys(neubrutal.kon))
+    if (!neubrutal.washi[name]) throw new Error(`neubrutal: washi is missing ${name}`);
+  const rules = readFileSync(join(root, "styles/neubrutal.css"), "utf8");
+  return `/*!
+ * kon-iro 紺色 — neubrutal style (opt-in).
+ * Load after kon-iro/css and set data-kon-style="neubrutal" on <html> (or on a
+ * container). Bold on 和紙 washi, calm on 紺 kon; follows the same theme
+ * switching as kon-iro.css.
+ *
+ * GENERATED from /tokens/neubrutal.json + /styles/neubrutal.css by
+ * scripts/build.mjs — do not edit by hand.
+ * https://github.com/vbkmr/kon-iro  ·  MIT
+ */
+
+/* ── neubrutal tokens · DARK 紺 (default) ─────────────────────── */
+${NB} {
+${nbBlock(neubrutal.kon, "  ")}
+${nbDerived("  ")}
+}
+
+/* ── neubrutal tokens · LIGHT 和紙 (washi) ─────────────────────── */
+[data-theme="washi"]${NB},
+[data-theme="washi"] ${NB},
+${NB} [data-theme="washi"] {
+${nbBlock(neubrutal.washi, "  ")}
+${nbDerived("  ")}
+}
+
+/* follow the OS when no explicit theme is set */
+@media (prefers-color-scheme: light) {
+  ${OS_LIGHT}${NB},
+  ${OS_LIGHT} ${NB} {
+${nbBlock(neubrutal.washi, "    ")}
+${nbDerived("    ")}
+  }
+}
+
+${rules}`;
 };
 
 // ── JS + .d.ts ──────────────────────────────────────────────────────────
@@ -229,4 +303,5 @@ export default _default;
 writeFileSync(join(root, "dist/kon-iro.css"), buildCss());
 writeFileSync(join(root, "dist/kon-iro.js"), buildJs());
 writeFileSync(join(root, "dist/kon-iro.d.ts"), buildDts());
-console.log("built dist/kon-iro.css, dist/kon-iro.js and dist/kon-iro.d.ts from /tokens");
+writeFileSync(join(root, "dist/neubrutal.css"), buildNeubrutalCss());
+console.log("built dist/kon-iro.css, dist/kon-iro.js, dist/kon-iro.d.ts and dist/neubrutal.css from /tokens");
