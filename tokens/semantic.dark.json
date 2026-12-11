@@ -9,12 +9,12 @@
     "text":          { "$type": "color", "$value": "{color.palette.neri}",      "$description": "body text" },
     "text-muted":    { "$type": "color", "$value": "{color.palette.ginnezu}",   "$description": "meta / muted" },
     "link":          { "$type": "color", "$value": "{color.palette.sango}",     "$description": "links / readings" },
-    "accent":        { "$type": "color", "$value": "{color.palette.yamabuki}",  "$description": "primary accent" },
+    "accent":        { "$type": "color", "$value": "{color.palette.odo}",       "$description": "primary accent" },
     "on-accent":     { "$type": "color", "$value": "{color.palette.kon-deep}",  "$description": "text / icons on an accent fill (≥4.5:1)" },
     "info":          { "$type": "color", "$value": "{color.palette.asagi}",     "$description": "headings / informational" },
     "success":       { "$type": "color", "$value": "{color.palette.moegi}",     "$description": "strong / success" },
     "warm":          { "$type": "color", "$value": "{color.palette.hitan}",     "$description": "warm literal accent" },
     "danger":        { "$type": "color", "$value": "{color.palette.karakurenai}", "$description": "danger / error / destructive (≥4.5:1 on bg + surface)" },
-    "focus":         { "$type": "color", "$value": "{color.palette.yamabuki}",  "$description": "focus ring" }
+    "focus":         { "$type": "color", "$value": "{color.palette.odo}",       "$description": "focus ring" }
   }
 }

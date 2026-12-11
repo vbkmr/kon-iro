@@ -17,6 +17,7 @@
   --kon-wa-ginnezu:      #a9adb0; /* 銀鼠 ginnezu */
   --kon-wa-sango:        #f5b1aa; /* 珊瑚色 sango-iro */
   --kon-wa-yamabuki:     #f8b500; /* 山吹色 yamabuki-iro */
+  --kon-wa-odo:          #c39143; /* 黄土色 ōdo-iro */
   --kon-wa-asagi:        #5bb7c0; /* 浅葱色 asagi-iro */
   --kon-wa-moegi:        #aacf53; /* 萌黄 moegi */
   --kon-wa-hitan:        #f0937a; /* 退紅 taikō */
@@ -75,13 +76,13 @@
   --kon-text:            var(--kon-wa-neri);
   --kon-text-muted:      var(--kon-wa-ginnezu);
   --kon-link:            var(--kon-wa-sango);
-  --kon-accent:          var(--kon-wa-yamabuki);
+  --kon-accent:          var(--kon-wa-odo);
   --kon-on-accent:       var(--kon-wa-kon-deep);
   --kon-info:            var(--kon-wa-asagi);
   --kon-success:         var(--kon-wa-moegi);
   --kon-warm:            var(--kon-wa-hitan);
   --kon-danger:          var(--kon-wa-karakurenai);
-  --kon-focus:           var(--kon-wa-yamabuki);
+  --kon-focus:           var(--kon-wa-odo);
   color-scheme: dark;
 }
 

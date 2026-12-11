@@ -47,8 +47,14 @@
       "yamabuki": {
         "$type": "color",
         "$value": "#f8b500",
-        "$description": "山吹色 — bright golden yellow; primary accent.",
+        "$description": "山吹色 — bright golden yellow. Kept in the palette for occasional highlights; too loud for the default accent on indigo.",
         "$extensions": { "kon-iro": { "kanji": "山吹色", "romaji": "yamabuki-iro", "gloss": "kerria-flower gold" } }
+      },
+      "odo": {
+        "$type": "color",
+        "$value": "#c39143",
+        "$description": "黄土色 — muted ochre gold; primary accent and focus ring on indigo (AA 6.4:1 on ground, 5.7:1 on surface). Half the saturation of 山吹, so it leads without drowning out 珊瑚, 浅葱 and 萌黄.",
+        "$extensions": { "kon-iro": { "kanji": "黄土色", "romaji": "ōdo-iro", "gloss": "yellow-earth ochre" } }
       },
       "asagi": {
         "$type": "color",
@@ -102,7 +108,7 @@
       "kobicha": {
         "$type": "color",
         "$value": "#6a5d21",
-        "$description": "媚茶 — dull gold-brown; the deepened cousin of 山吹 for accent on paper (AA 5.3:1).",
+        "$description": "媚茶 — dull gold-brown; the deepened cousin of 黄土 for accent on paper (AA 5.3:1).",
         "$extensions": { "kon-iro": { "kanji": "媚茶", "romaji": "kobicha", "gloss": "flirt-tea gold-brown" } }
       },
       "nando": {

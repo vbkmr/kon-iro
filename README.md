@@ -29,7 +29,7 @@ every 和色 in both themes and click any swatch to copy its hex.
 
 | | ground | text | accent |
 |---|---|---|---|
-| **紺 `kon`** (dark, default) | 鉄紺 `#0b1430` | 練色 `#f0e8d6` | 山吹色 `#f8b500` |
+| **紺 `kon`** (dark, default) | 鉄紺 `#0b1430` | 練色 `#f0e8d6` | 黄土色 `#c39143` |
 | **和紙 `washi`** (light) | 生成り `#efe7d3` | 鉄紺 `#0b1430` | 媚茶 `#6a5d21` |
 
 Dark 紺 is the default. Light 和紙 turns on with `data-theme="washi"` on `<html>`,
@@ -45,7 +45,8 @@ or automatically from the OS preference.
 | 練色 | neri-iro | `#f0e8d6` | body text (washi cream) |
 | 銀鼠 | ginnezu | `#a9adb0` | muted / meta |
 | 珊瑚色 | sango-iro | `#f5b1aa` | links / readings |
-| 山吹色 | yamabuki-iro | `#f8b500` | primary accent |
+| 黄土色 | ōdo-iro | `#c39143` | primary accent + focus (dark) |
+| 山吹色 | yamabuki-iro | `#f8b500` | bright highlight (not a default token) |
 | 浅葱色 | asagi-iro | `#5bb7c0` | headings / info |
 | 萌黄 | moegi | `#aacf53` | strong / success |
 | 退紅 | taikō | `#f0937a` | warm accent |
@@ -70,13 +71,13 @@ WCAG ratio on `--kon-bg` / `--kon-surface` (checked by `npm run check:contrast`)
 | `--kon-text` | body text | 練色 `#f0e8d6` | 鉄紺 `#0b1430` | 14.9 / 13.1 · 14.7 / 16.1 |
 | `--kon-text-muted` | meta / muted | 銀鼠 `#a9adb0` | 鈍色 `#5e5d56` | 8.0 / 7.1 · 5.4 / 5.9 |
 | `--kon-link` | links / readings | 珊瑚色 `#f5b1aa` | 蘇芳 `#9e3d3f` | 10.2 / 9.0 · 5.3 / 5.8 |
-| `--kon-accent` | primary accent | 山吹色 `#f8b500` | 媚茶 `#6a5d21` | 10.0 / 8.8 · 5.3 / 5.8 |
-| `--kon-on-accent` | **text / icons on an accent fill** | 鉄紺 `#0b1430` | 白練 `#f7f1e1` | 10.0 · 5.8 (on `--kon-accent`) |
+| `--kon-accent` | primary accent | 黄土色 `#c39143` | 媚茶 `#6a5d21` | 6.4 / 5.7 · 5.3 / 5.8 |
+| `--kon-on-accent` | **text / icons on an accent fill** | 鉄紺 `#0b1430` | 白練 `#f7f1e1` | 6.4 · 5.8 (on `--kon-accent`) |
 | `--kon-info` | headings / informational | 浅葱色 `#5bb7c0` | 納戸色 `#1f6f78` | 7.8 / 6.8 · 4.7 / 5.2 |
 | `--kon-success` | strong / success | 萌黄 `#aacf53` | 千歳緑 `#316745` | 10.2 / 9.0 · 5.4 / 5.9 |
 | `--kon-warm` | warm literal accent | 退紅 `#f0937a` | 蘇芳 `#9e3d3f` | 7.9 / 7.0 · 5.3 / 5.8 |
 | `--kon-danger` | **errors, destructive actions** | 韓紅 `#e95464` | 茜色 `#b7282e` | 5.1 / 4.5 · 5.1 / 5.5 |
-| `--kon-focus` | focus ring | 山吹色 `#f8b500` | 媚茶 `#6a5d21` | 10.0 / 8.8 · 5.3 / 5.8 |
+| `--kon-focus` | focus ring | 黄土色 `#c39143` | 媚茶 `#6a5d21` | 6.4 / 5.7 · 5.3 / 5.8 |
 
 - Use `--kon-line` for dividers only; inputs, checkboxes, switches and other
   controls whose edge must be seen take `--kon-line-strong`.
@@ -138,7 +139,7 @@ module.exports = { presets: [require("kon-iro/tailwind")] };
 
 ```html
 <div class="bg-kon-surface text-kon-text font-jp rounded-kon">
-  <span class="text-kon-accent">山吹</span>
+  <span class="text-kon-accent">黄土</span>
 </div>
 ```
 
@@ -148,7 +149,7 @@ Import `kon-iro/css` once so the variables (and theme switching) exist.
 
 ```ts
 import { color, palette } from "kon-iro";
-color.kon.accent;        // "#f8b500"
+color.kon.accent;        // "#c39143"
 color.washi.danger;      // "#b7282e"
 palette.kon.kanji;       // "紺"
 ```

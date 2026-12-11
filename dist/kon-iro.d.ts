@@ -14,6 +14,7 @@ export declare const palette: {
   readonly ginnezu: { readonly hex: "#a9adb0"; readonly kanji: "銀鼠"; readonly romaji: "ginnezu"; };
   readonly sango: { readonly hex: "#f5b1aa"; readonly kanji: "珊瑚色"; readonly romaji: "sango-iro"; };
   readonly yamabuki: { readonly hex: "#f8b500"; readonly kanji: "山吹色"; readonly romaji: "yamabuki-iro"; };
+  readonly odo: { readonly hex: "#c39143"; readonly kanji: "黄土色"; readonly romaji: "ōdo-iro"; };
   readonly asagi: { readonly hex: "#5bb7c0"; readonly kanji: "浅葱色"; readonly romaji: "asagi-iro"; };
   readonly moegi: { readonly hex: "#aacf53"; readonly kanji: "萌黄"; readonly romaji: "moegi"; };
   readonly hitan: { readonly hex: "#f0937a"; readonly kanji: "退紅"; readonly romaji: "taikō"; };
@@ -41,13 +42,13 @@ export declare const color: {
     readonly text: "#f0e8d6";
     readonly textMuted: "#a9adb0";
     readonly link: "#f5b1aa";
-    readonly accent: "#f8b500";
+    readonly accent: "#c39143";
     readonly onAccent: "#0b1430";
     readonly info: "#5bb7c0";
     readonly success: "#aacf53";
     readonly warm: "#f0937a";
     readonly danger: "#e95464";
-    readonly focus: "#f8b500";
+    readonly focus: "#c39143";
   };
   readonly washi: {
     readonly bg: "#efe7d3";
