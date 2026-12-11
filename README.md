@@ -60,6 +60,8 @@ Light-theme accents are deepened cousins of the same hues (媚茶 / 納戸色 / 
 
 What apps consume. Each resolves to a different 和色 per theme; contrast is the
 WCAG ratio on `--kon-bg` / `--kon-surface` (checked by `npm run check:contrast`).
+Why each token exists and how it was chosen: [design tokens: premise and
+description](docs/design-tokens.md).
 
 | token | use | 紺 `kon` | 和紙 `washi` | contrast (kon · washi) |
 |---|---|---|---|---|
