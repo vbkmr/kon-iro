@@ -10,8 +10,12 @@
  *                 (WCAG 1.4.11, non-text contrast)
  *   —     exempt  --kon-line: decorative hairlines / dividers, no minimum
  *
- * It also checks that dist/kon-iro.css defines every semantic token in all
- * three theme blocks (:root, [data-theme="washi"], prefers-color-scheme: light).
+ *   neubrutal     --kon-nb-on-fill on --kon-nb-fill ≥ 4.5 (button text) and
+                 --kon-nb-ink on bg / surface ≥ 3.0 (outlines are the boundary)
+ *
+ * It also checks that dist/kon-iro.css defines every semantic token, and
+ * dist/neubrutal.css every --kon-nb-* token, in all three theme blocks
+ * (default kon, [data-theme="washi"], prefers-color-scheme: light).
  *
  * Run: `npm run check:contrast`  (add `--markdown` for a Markdown table).
  * Exits non-zero if any gated pair is below its threshold.
@@ -24,9 +28,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 
 const palette = read("tokens/palette.json").color.palette;
-const themes = {
+const semantic = {
   kon: read("tokens/semantic.dark.json").color,
   washi: read("tokens/semantic.light.json").color,
+};
+const neubrutal = read("tokens/neubrutal.json").neubrutal;
+// One lookup per theme: semantic names plus the neubrutal ones as nb-*.
+const nbPrefixed = (set) => Object.fromEntries(Object.entries(set).map(([k, t]) => [`nb-${k}`, t]));
+const themes = {
+  kon: { ...semantic.kon, ...nbPrefixed(neubrutal.kon) },
+  washi: { ...semantic.washi, ...nbPrefixed(neubrutal.washi) },
 };
 
 // ── WCAG relative luminance + contrast ratio ────────────────────────────
@@ -64,6 +75,8 @@ for (const fg of TEXT_TOKENS) for (const on of GROUNDS) pairs.push({ fg, on, min
 pairs.push({ fg: "on-accent", on: "accent", min: TEXT, kind: "text" });
 for (const fg of UI_TOKENS) for (const on of GROUNDS) pairs.push({ fg, on, min: UI, kind: "ui" });
 for (const on of GROUNDS) pairs.push({ fg: "line", on, min: null, kind: "decorative" });
+pairs.push({ fg: "nb-on-fill", on: "nb-fill", min: TEXT, kind: "text" });
+for (const on of GROUNDS) pairs.push({ fg: "nb-ink", on, min: UI, kind: "ui" });
 
 const rows = [];
 for (const [theme, set] of Object.entries(themes)) {
@@ -91,14 +104,37 @@ const cssProblems = [];
     return null;
   };
   const blocks = {
-    ":root (kon default)": [block(":root {"), themes.kon],
-    '[data-theme="washi"]': [block('[data-theme="washi"] {'), themes.washi],
-    "prefers-color-scheme: light": [block("@media (prefers-color-scheme: light)"), themes.washi],
+    ":root (kon default)": [block(":root {"), semantic.kon],
+    '[data-theme="washi"]': [block('[data-theme="washi"] {'), semantic.washi],
+    "prefers-color-scheme: light": [block("@media (prefers-color-scheme: light)"), semantic.washi],
   };
   for (const [label, [text, set]] of Object.entries(blocks)) {
     if (!text) { cssProblems.push(`dist/kon-iro.css: block not found: ${label}`); continue; }
     for (const name of Object.keys(set)) {
       if (!new RegExp(`--kon-${name}:`).test(text)) cssProblems.push(`dist/kon-iro.css: ${label} is missing --kon-${name} (run npm run build)`);
+    }
+  }
+
+  const nbCss = readFileSync(join(root, "dist/neubrutal.css"), "utf8");
+  const nbBlock = (start) => {
+    const i = nbCss.indexOf(start);
+    if (i < 0) return null;
+    let depth = 0;
+    for (let j = nbCss.indexOf("{", i); j < nbCss.length; j++) {
+      if (nbCss[j] === "{") depth++;
+      else if (nbCss[j] === "}" && --depth === 0) return nbCss.slice(i, j);
+    }
+    return null;
+  };
+  const nbBlocks = {
+    "default (kon)": [nbBlock('[data-kon-style="neubrutal"] {'), neubrutal.kon],
+    '[data-theme="washi"]': [nbBlock('[data-theme="washi"][data-kon-style="neubrutal"]'), neubrutal.washi],
+    "prefers-color-scheme: light": [nbBlock("@media (prefers-color-scheme: light)"), neubrutal.washi],
+  };
+  for (const [label, [text, set]] of Object.entries(nbBlocks)) {
+    if (!text) { cssProblems.push(`dist/neubrutal.css: block not found: ${label}`); continue; }
+    for (const name of Object.keys(set)) {
+      if (!new RegExp(`--kon-nb-${name}:`).test(text)) cssProblems.push(`dist/neubrutal.css: ${label} is missing --kon-nb-${name} (run npm run build)`);
     }
   }
 }

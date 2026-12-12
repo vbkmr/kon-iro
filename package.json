@@ -1,6 +1,6 @@
 {
   "name": "kon-iro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "kon-iro 紺色 — a Japanese-traditional (和色) design theme. Indigo-grounded dark + washi-paper light, shipped as design tokens, CSS variables, and a Tailwind preset.",
   "keywords": [
     "design-tokens",
@@ -8,6 +8,8 @@
     "theme",
     "css-variables",
     "tailwind-preset",
+    "neubrutalism",
+    "shadcn",
     "japanese",
     "wairo",
     "indigo",
@@ -28,6 +30,8 @@
       "default": "./dist/kon-iro.js"
     },
     "./css": "./dist/kon-iro.css",
+    "./neubrutal.css": "./dist/neubrutal.css",
+    "./neubrutal-shadcn.css": "./dist/neubrutal-shadcn.css",
     "./tailwind": "./dist/tailwind-preset.cjs",
     "./tokens": "./tokens/",
     "./tokens/*": "./tokens/*",

@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  kon-iro neubrutal evidence: the same markup in 紺 kon and 和紙 washi, with
+  data-kon-style="neubrutal" on. Serve the repo root over HTTP, e.g.
+    python3 -m http.server 8137   →   http://localhost:8137/docs/evidence/neubrutal.html
+  The PNG next to this file was captured from this page.
+-->
+<html lang="en" data-kon-style="neubrutal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kon-iro · neubrutal style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../dist/kon-iro.css" />
+    <link rel="stylesheet" href="../../dist/neubrutal.css" />
+    <style>
+      body { margin: 0; background: #26262b; font-family: var(--kon-font-sans); padding: 28px; }
+      .intro { font: 13px/1.5 var(--kon-font-mono); color: #b9bcc0; margin: 0 0 20px; }
+      .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+      .panel { background: var(--kon-bg); color: var(--kon-text); border-radius: 18px; padding: 28px; }
+      .label { font: 600 12px var(--kon-font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--kon-text-muted); margin: 0 0 18px; }
+      h1 { font-size: 3rem; line-height: 1.05; margin: 0 0 6px; }
+      .sub { color: var(--kon-text-muted); margin: 0 0 22px; }
+      .kon-nb-card { padding: 20px; margin-bottom: 22px; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      h2 { margin: 0; font-size: 1.25rem; }
+      ul { list-style: none; padding: 0; margin: 0 0 16px; }
+      li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--kon-line); }
+      li:first-child { border-top: 0; }
+      .ok { color: var(--kon-success); font-weight: 700; }
+      .warm { color: var(--kon-warm); font-weight: 700; }
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field label { font-size: 0.85rem; color: var(--kon-text-muted); }
+      .kon-nb-badge.info { background: color-mix(in srgb, var(--kon-info) 30%, var(--kon-surface)); }
+      .note { font: 12px var(--kon-font-mono); color: var(--kon-text-muted); margin: 10px 0 0; }
+    </style>
+  </head>
+  <body>
+    <p class="intro">kon-iro 0.3.0 · kon-iro/neubrutal.css with data-kon-style="neubrutal" · same markup, left 紺 kon, right 和紙 washi</p>
+    <div class="grid" id="grid"></div>
+    <template id="tpl">
+      <p class="label"></p>
+      <h1 class="kon-nb-heading" data-kon-echo="Who owes?">Who owes?</h1>
+      <p class="sub">Indigo ground, washi paper, 和色 accents.</p>
+      <div class="kon-nb-card">
+        <div class="head"><h2 class="kon-nb-heading">Balances</h2><span class="kon-nb-badge info">3 groups</span></div>
+        <ul>
+          <li><span>Aiko</span><span class="ok">owes you ¥3,200</span></li>
+          <li><span>Ben</span><span class="warm">you owe $18.50</span></li>
+          <li><span>Chiara</span><span class="ok">owes you €42.00</span></li>
+        </ul>
+        <div class="row">
+          <button class="kon-nb-button kon-nb-button-primary">Add expense</button>
+          <button class="kon-nb-button">Settle up</button>
+          <button class="kon-nb-button" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="kon-nb-card">
+        <div class="head"><h2 class="kon-nb-heading">New expense</h2><span class="kon-nb-badge">monthly</span></div>
+        <div class="field"><label>Name</label><input class="kon-nb-input" value="Rent" /></div>
+        <div class="row">
+          <button class="kon-nb-button kon-nb-button-primary focus-demo">Save (focused)</button>
+          <button class="kon-nb-button">Cancel</button>
+        </div>
+        <p class="note">Primary button: --kon-nb-on-fill on --kon-nb-fill, 6.4:1</p>
+      </div>
+    </template>
+    <script>
+      const grid = document.getElementById("grid");
+      for (const [theme, name] of [["kon", "紺 kon · calm"], ["washi", "和紙 washi · bold"]]) {
+        const panel = document.createElement("section");
+        panel.className = "panel";
+        if (theme === "washi") panel.dataset.theme = "washi";
+        panel.append(document.getElementById("tpl").content.cloneNode(true));
+        panel.querySelector(".label").textContent = name;
+        grid.append(panel);
+      }
+      // Show the focus ring in the screenshot without a real keyboard focus.
+      const style = document.createElement("style");
+      style.textContent = ".focus-demo { box-shadow: var(--kon-nb-shadow-sm), var(--kon-nb-focus) !important; }";
+      document.head.append(style);
+      document.fonts.ready.then(() => (document.documentElement.dataset.ready = "1"));
+    </script>
+  </body>
+</html>

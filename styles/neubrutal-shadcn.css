@@ -1,0 +1,124 @@
+/* ── shadcn/ui adapter ───────────────────────────────────────────────────
+   Applies the neubrutal look to stock shadcn/ui components through their
+   data-slot / data-variant attributes, so the component files stay untouched.
+   Load after kon-iro/neubrutal.css, outside any @layer: unlayered rules beat
+   Tailwind's utilities layer, which is what overrides shadcn's ring and
+   shadow utilities. Put data-kon-style="neubrutal" on <html>: menus, dialogs
+   and toasts render in portals outside your app container.
+   Every value is a --kon-nb-* variable, so kon stays calm and washi goes bold. */
+
+/* Cards, dialogs, sheets */
+[data-kon-style="neubrutal"] [data-slot="card"],
+[data-kon-style="neubrutal"] [data-slot="dialog-content"],
+[data-kon-style="neubrutal"] [data-slot="alert-dialog-content"] {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  box-shadow: var(--kon-nb-shadow);
+}
+[data-kon-style="neubrutal"] [data-slot="sheet-content"] {
+  border-color: var(--kon-nb-ink);
+  border-width: var(--kon-nb-line);
+}
+[data-kon-style="neubrutal"] [data-slot="card-title"],
+[data-kon-style="neubrutal"] [data-slot="dialog-title"],
+[data-kon-style="neubrutal"] [data-slot="alert-dialog-title"],
+[data-kon-style="neubrutal"] [data-slot="sheet-title"] {
+  font-family: var(--kon-nb-font-heading);
+  font-weight: var(--kon-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+/* Buttons: outlined, on a hard shadow, pressed into it. Ghost and link stay flat. */
+[data-kon-style="neubrutal"] [data-slot="button"]:is(
+    [data-variant="default"],
+    [data-variant="outline"],
+    [data-variant="secondary"],
+    [data-variant="destructive"]
+  ) {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  box-shadow: var(--kon-nb-shadow-sm);
+  font-weight: var(--kon-weight-bold);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 80ms ease-out;
+}
+[data-kon-style="neubrutal"] [data-slot="button"]:is(
+    [data-variant="default"],
+    [data-variant="outline"],
+    [data-variant="secondary"],
+    [data-variant="destructive"]
+  ):hover {
+  transform: translate(calc(var(--kon-nb-lift) * -1), calc(var(--kon-nb-lift) * -1));
+  box-shadow: var(--kon-nb-shadow-hover);
+}
+[data-kon-style="neubrutal"] [data-slot="button"]:is(
+    [data-variant="default"],
+    [data-variant="outline"],
+    [data-variant="secondary"],
+    [data-variant="destructive"]
+  ):active {
+  transform: translate(var(--kon-nb-press), var(--kon-nb-press));
+  box-shadow: 0 0 0 transparent;
+}
+[data-kon-style="neubrutal"] [data-slot="button"]:is(
+    [data-variant="default"],
+    [data-variant="outline"],
+    [data-variant="secondary"],
+    [data-variant="destructive"]
+  ):focus-visible {
+  box-shadow: var(--kon-nb-shadow-sm), var(--kon-nb-focus);
+}
+[data-kon-style="neubrutal"] [data-slot="button"][data-variant="default"] {
+  background-color: var(--kon-nb-fill);
+  color: var(--kon-nb-on-fill);
+}
+[data-kon-style="neubrutal"] [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+  background-color: var(--kon-surface);
+  color: var(--kon-text);
+}
+
+/* Form controls */
+[data-kon-style="neubrutal"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  background-color: var(--kon-surface);
+}
+[data-kon-style="neubrutal"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus-visible {
+  box-shadow: var(--kon-nb-focus);
+}
+
+/* Floating surfaces */
+[data-kon-style="neubrutal"] :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="menubar-content"],
+    [data-slot="popover-content"],
+    [data-slot="select-content"],
+    [data-slot="hover-card-content"]
+  ) {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  box-shadow: var(--kon-nb-shadow-sm);
+}
+[data-kon-style="neubrutal"] [data-sonner-toast][data-styled="true"] {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  box-shadow: var(--kon-nb-shadow-sm);
+}
+
+/* Small parts */
+[data-kon-style="neubrutal"] [data-slot="badge"] {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  font-weight: var(--kon-weight-bold);
+}
+[data-kon-style="neubrutal"] [data-slot="avatar"]::after {
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-kon-style="neubrutal"] [data-slot="button"] {
+    transition: none;
+  }
+  [data-kon-style="neubrutal"] [data-slot="button"]:hover {
+    transform: none;
+  }
+}
