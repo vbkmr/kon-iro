@@ -365,12 +365,15 @@ React Native) later.
 
 ## Roadmap
 
+- [x] Publish `0.1.0` to npm
 - [x] Generate `dist/` from `tokens/` (dependency-free `scripts/build.mjs`)
 - [x] WCAG AA contrast audit for every text/accent-on-ground pairing (`npm run check:contrast`)
+- [x] Danger, on-accent and line-strong tokens; calmer 黄土 accent on kon; JS / TS entry point
+- [x] Opt-in neubrutal style (`kon-iro/neubrutal.css`) and its shadcn/ui adapter
+- [ ] Publish `0.3.0` to npm (via a GitHub Release `v0.3.0`)
+- [ ] Tailwind v4 export (`@theme` CSS) alongside the v3 preset
 - [ ] Native token outputs (SwiftUI, Compose, React Native)
-- [x] Opt-in neubrutal style (`kon-iro/neubrutal.css`)
 - [ ] Optional headless components
-- [ ] Publish `0.1.0` to npm
 
 ## License
 
