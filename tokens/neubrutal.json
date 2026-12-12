@@ -1,0 +1,33 @@
+{
+  "$description": "kon-iro — the neubrutal style tier: an opt-in look (ink outlines, hard unblurred offset shadows, sticker fills, stacked echo type) layered on the semantic tokens. Turned on with data-kon-style=\"neubrutal\". Bold on 和紙 (washi); calm on 紺 (kon), where hard shadows would turn every card into a bright frame. Colors alias the 和色 palette; {font.family.*} aliases resolve to the base font stacks.",
+  "neubrutal": {
+    "kon": {
+      "ink":          { "$type": "color",     "$value": "{color.palette.ainezu}",   "$description": "outline color: the strong line, so outlines stay quiet on indigo (≥3:1 on bg + surface)" },
+      "line":         { "$type": "dimension", "$value": "1px",                      "$description": "outline width" },
+      "offset":       { "$type": "dimension", "$value": "0px",                      "$description": "hard shadow offset for cards and dialogs (0 = no shadow)" },
+      "offset-sm":    { "$type": "dimension", "$value": "0px",                      "$description": "hard shadow offset for buttons, menus, toasts" },
+      "lift":         { "$type": "dimension", "$value": "0px",                      "$description": "how far a button rises on hover" },
+      "press":        { "$type": "dimension", "$value": "1px",                      "$description": "how far a button sinks when pressed" },
+      "fill":         { "$type": "color",     "$value": "{color.palette.odo}",      "$description": "primary button fill" },
+      "on-fill":      { "$type": "color",     "$value": "{color.palette.kon-deep}", "$description": "text on the fill (≥4.5:1)" },
+      "echo-face":    { "$type": "color",     "$value": "{color.palette.odo}",      "$description": "front letters of [data-kon-echo]" },
+      "echo-stroke":  { "$type": "dimension", "$value": "0px",                      "$description": "outline on echo letters (0 = plain text)" },
+      "echo-depth":   { "$type": "dimension", "$value": "0em",                      "$description": "offset per echo copy (0 = no copies visible)" },
+      "font-heading": { "$type": "fontFamily", "$value": "{font.family.jp}",         "$description": "heading font: mincho stays on kon" }
+    },
+    "washi": {
+      "ink":          { "$type": "color",     "$value": "{color.palette.kon-deep}", "$description": "outline + shadow color: 鉄紺 ink on paper" },
+      "line":         { "$type": "dimension", "$value": "2px" },
+      "offset":       { "$type": "dimension", "$value": "5px" },
+      "offset-sm":    { "$type": "dimension", "$value": "3px" },
+      "lift":         { "$type": "dimension", "$value": "1px" },
+      "press":        { "$type": "dimension", "$value": "3px" },
+      "fill":         { "$type": "color",     "$value": "{color.palette.odo}",      "$description": "黄土 sticker fill; brighter than the washi accent 媚茶 because the ink outline, not the fill, separates it from paper" },
+      "on-fill":      { "$type": "color",     "$value": "{color.palette.kon-deep}" },
+      "echo-face":    { "$type": "color",     "$value": "{color.palette.washi-raised}" },
+      "echo-stroke":  { "$type": "dimension", "$value": "2px" },
+      "echo-depth":   { "$type": "dimension", "$value": "0.06em" },
+      "font-heading": { "$type": "fontFamily", "$value": "{font.family.sans}",       "$description": "heavy gothic headings on paper" }
+    }
+  }
+}

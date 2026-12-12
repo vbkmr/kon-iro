@@ -1,0 +1,206 @@
+/*!
+ * kon-iro 紺色 — neubrutal style (opt-in).
+ * Load after kon-iro/css and set data-kon-style="neubrutal" on <html> (or on a
+ * container). Bold on 和紙 washi, calm on 紺 kon; follows the same theme
+ * switching as kon-iro.css.
+ *
+ * GENERATED from /tokens/neubrutal.json + /styles/neubrutal.css by
+ * scripts/build.mjs — do not edit by hand.
+ * https://github.com/vbkmr/kon-iro  ·  MIT
+ */
+
+/* ── neubrutal tokens · DARK 紺 (default) ─────────────────────── */
+[data-kon-style="neubrutal"] {
+  --kon-nb-ink:          var(--kon-wa-ainezu);
+  --kon-nb-line:         1px;
+  --kon-nb-offset:       0px;
+  --kon-nb-offset-sm:    0px;
+  --kon-nb-lift:         0px;
+  --kon-nb-press:        1px;
+  --kon-nb-fill:         var(--kon-wa-odo);
+  --kon-nb-on-fill:      var(--kon-wa-kon-deep);
+  --kon-nb-echo-face:    var(--kon-wa-odo);
+  --kon-nb-echo-stroke:  0px;
+  --kon-nb-echo-depth:   0em;
+  --kon-nb-font-heading: var(--kon-font-jp);
+  --kon-nb-shadow:       var(--kon-nb-offset) var(--kon-nb-offset) 0 var(--kon-nb-ink);
+  --kon-nb-shadow-sm:    var(--kon-nb-offset-sm) var(--kon-nb-offset-sm) 0 var(--kon-nb-ink);
+  --kon-nb-shadow-hover: calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) 0 var(--kon-nb-ink);
+  --kon-nb-focus:        0 0 0 3px var(--kon-bg), 0 0 0 6px var(--kon-focus);
+}
+
+/* ── neubrutal tokens · LIGHT 和紙 (washi) ─────────────────────── */
+[data-theme="washi"][data-kon-style="neubrutal"],
+[data-theme="washi"] [data-kon-style="neubrutal"],
+[data-kon-style="neubrutal"] [data-theme="washi"] {
+  --kon-nb-ink:          var(--kon-wa-kon-deep);
+  --kon-nb-line:         2px;
+  --kon-nb-offset:       5px;
+  --kon-nb-offset-sm:    3px;
+  --kon-nb-lift:         1px;
+  --kon-nb-press:        3px;
+  --kon-nb-fill:         var(--kon-wa-odo);
+  --kon-nb-on-fill:      var(--kon-wa-kon-deep);
+  --kon-nb-echo-face:    var(--kon-wa-washi-raised);
+  --kon-nb-echo-stroke:  2px;
+  --kon-nb-echo-depth:   0.06em;
+  --kon-nb-font-heading: var(--kon-font-sans);
+  --kon-nb-shadow:       var(--kon-nb-offset) var(--kon-nb-offset) 0 var(--kon-nb-ink);
+  --kon-nb-shadow-sm:    var(--kon-nb-offset-sm) var(--kon-nb-offset-sm) 0 var(--kon-nb-ink);
+  --kon-nb-shadow-hover: calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) 0 var(--kon-nb-ink);
+  --kon-nb-focus:        0 0 0 3px var(--kon-bg), 0 0 0 6px var(--kon-focus);
+}
+
+/* follow the OS when no explicit theme is set */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="kon"]):not([data-theme="washi"])[data-kon-style="neubrutal"],
+  :root:not([data-theme="kon"]):not([data-theme="washi"]) [data-kon-style="neubrutal"] {
+    --kon-nb-ink:          var(--kon-wa-kon-deep);
+    --kon-nb-line:         2px;
+    --kon-nb-offset:       5px;
+    --kon-nb-offset-sm:    3px;
+    --kon-nb-lift:         1px;
+    --kon-nb-press:        3px;
+    --kon-nb-fill:         var(--kon-wa-odo);
+    --kon-nb-on-fill:      var(--kon-wa-kon-deep);
+    --kon-nb-echo-face:    var(--kon-wa-washi-raised);
+    --kon-nb-echo-stroke:  2px;
+    --kon-nb-echo-depth:   0.06em;
+    --kon-nb-font-heading: var(--kon-font-sans);
+    --kon-nb-shadow:       var(--kon-nb-offset) var(--kon-nb-offset) 0 var(--kon-nb-ink);
+    --kon-nb-shadow-sm:    var(--kon-nb-offset-sm) var(--kon-nb-offset-sm) 0 var(--kon-nb-ink);
+    --kon-nb-shadow-hover: calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) calc(var(--kon-nb-offset-sm) + var(--kon-nb-lift)) 0 var(--kon-nb-ink);
+    --kon-nb-focus:        0 0 0 3px var(--kon-bg), 0 0 0 6px var(--kon-focus);
+  }
+}
+
+/* ── neubrutal component classes ────────────────────────────────────────
+   Hand-written; scripts/build.mjs appends this to the generated variables in
+   dist/neubrutal.css. Every value comes from a --kon-nb-* or --kon-* variable,
+   so the same rules render bold on washi and calm on kon.
+   Selectors are wrapped in :where() so they add no specificity beyond one class:
+   your own classes override them without !important. */
+
+:where([data-kon-style="neubrutal"]) .kon-nb-card {
+  background: var(--kon-surface);
+  color: var(--kon-text);
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  border-radius: var(--kon-radius-md);
+  box-shadow: var(--kon-nb-shadow);
+}
+
+:where([data-kon-style="neubrutal"]) .kon-nb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.55em 1.1em;
+  font: inherit;
+  font-weight: var(--kon-weight-bold);
+  line-height: 1.2;
+  color: var(--kon-text);
+  background: var(--kon-surface);
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  border-radius: var(--kon-radius-sm);
+  box-shadow: var(--kon-nb-shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out;
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-button:hover {
+  transform: translate(calc(var(--kon-nb-lift) * -1), calc(var(--kon-nb-lift) * -1));
+  box-shadow: var(--kon-nb-shadow-hover);
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-button:active {
+  transform: translate(var(--kon-nb-press), var(--kon-nb-press));
+  box-shadow: 0 0 0 transparent;
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-button:focus-visible {
+  outline: none;
+  box-shadow: var(--kon-nb-shadow-sm), var(--kon-nb-focus);
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-button:disabled {
+  opacity: 0.5;
+  transform: none;
+  cursor: not-allowed;
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-button-primary {
+  background: var(--kon-nb-fill);
+  color: var(--kon-nb-on-fill);
+}
+
+:where([data-kon-style="neubrutal"]) .kon-nb-input {
+  padding: 0.55em 0.8em;
+  font: inherit;
+  color: var(--kon-text);
+  background: var(--kon-surface);
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  border-radius: var(--kon-radius-sm);
+}
+:where([data-kon-style="neubrutal"]) .kon-nb-input:focus-visible {
+  outline: none;
+  box-shadow: var(--kon-nb-focus);
+}
+
+:where([data-kon-style="neubrutal"]) .kon-nb-badge {
+  display: inline-block;
+  padding: 0.2em 0.75em;
+  font-size: var(--kon-size-meta);
+  font-weight: var(--kon-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kon-text);
+  background: var(--kon-surface);
+  border: var(--kon-nb-line) solid var(--kon-nb-ink);
+  border-radius: 999px;
+}
+
+:where([data-kon-style="neubrutal"]) .kon-nb-heading {
+  font-family: var(--kon-nb-font-heading);
+  font-weight: var(--kon-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+/* Stacked (echo) type: two copies of the text offset behind the front letters.
+   Repeat the text in the attribute: <h1 data-kon-echo="Hello">Hello</h1>.
+   The copies are decorative (empty alt text), so screen readers read it once.
+   Hero text only; it's hard to read small. */
+:where([data-kon-style="neubrutal"]) [data-kon-echo] {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-right: calc(var(--kon-nb-echo-depth) * 2);
+  font-family: var(--kon-nb-font-heading);
+  font-weight: var(--kon-weight-bold);
+  color: var(--kon-nb-echo-face);
+  -webkit-text-stroke: var(--kon-nb-echo-stroke) var(--kon-nb-ink);
+  paint-order: stroke fill;
+}
+:where([data-kon-style="neubrutal"]) [data-kon-echo]::before,
+:where([data-kon-style="neubrutal"]) [data-kon-echo]::after {
+  content: attr(data-kon-echo) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--kon-nb-fill);
+  -webkit-text-stroke: var(--kon-nb-echo-stroke) var(--kon-nb-ink);
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+:where([data-kon-style="neubrutal"]) [data-kon-echo]::after {
+  transform: translate(var(--kon-nb-echo-depth), var(--kon-nb-echo-depth));
+  z-index: -1;
+}
+:where([data-kon-style="neubrutal"]) [data-kon-echo]::before {
+  transform: translate(calc(var(--kon-nb-echo-depth) * 2), calc(var(--kon-nb-echo-depth) * 2));
+  z-index: -2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-kon-style="neubrutal"]) .kon-nb-button {
+    transition: none;
+  }
+  :where([data-kon-style="neubrutal"]) .kon-nb-button:hover {
+    transform: none;
+  }
+}

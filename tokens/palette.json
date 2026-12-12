@@ -47,8 +47,14 @@
       "yamabuki": {
         "$type": "color",
         "$value": "#f8b500",
-        "$description": "山吹色 — bright golden yellow; primary accent.",
+        "$description": "山吹色 — bright golden yellow. Kept in the palette for occasional highlights; too loud for the default accent on indigo.",
         "$extensions": { "kon-iro": { "kanji": "山吹色", "romaji": "yamabuki-iro", "gloss": "kerria-flower gold" } }
+      },
+      "odo": {
+        "$type": "color",
+        "$value": "#c39143",
+        "$description": "黄土色 — muted ochre gold; primary accent and focus ring on indigo (AA 6.4:1 on ground, 5.7:1 on surface). Half the saturation of 山吹, so it leads without drowning out 珊瑚, 浅葱 and 萌黄.",
+        "$extensions": { "kon-iro": { "kanji": "黄土色", "romaji": "ōdo-iro", "gloss": "yellow-earth ochre" } }
       },
       "asagi": {
         "$type": "color",
@@ -67,6 +73,18 @@
         "$value": "#f0937a",
         "$description": "緋(淡) — soft scarlet; warm literal accent.",
         "$extensions": { "kon-iro": { "kanji": "退紅", "romaji": "taikō", "gloss": "faded scarlet" } }
+      },
+      "karakurenai": {
+        "$type": "color",
+        "$value": "#e95464",
+        "$description": "韓紅 — vivid crimson; danger / error on indigo (AA 5.1:1 on ground, 4.5:1 on surface). Redder and cooler than 退紅, so danger never reads as the warm accent.",
+        "$extensions": { "kon-iro": { "kanji": "韓紅", "romaji": "karakurenai", "gloss": "foreign crimson" } }
+      },
+      "ainezu": {
+        "$type": "color",
+        "$value": "#6c848d",
+        "$description": "藍鼠 — indigo-tinged grey; strong line for form controls and UI boundaries in both themes (≥3:1 per WCAG 1.4.11: 4.6 / 4.1 on 紺, 3.2 / 3.5 on 和紙).",
+        "$extensions": { "kon-iro": { "kanji": "藍鼠", "romaji": "ainezu", "gloss": "indigo mouse-grey" } }
       },
 
       "washi": {
@@ -90,7 +108,7 @@
       "kobicha": {
         "$type": "color",
         "$value": "#6a5d21",
-        "$description": "媚茶 — dull gold-brown; the deepened cousin of 山吹 for accent on paper (AA 5.3:1).",
+        "$description": "媚茶 — dull gold-brown; the deepened cousin of 黄土 for accent on paper (AA 5.3:1).",
         "$extensions": { "kon-iro": { "kanji": "媚茶", "romaji": "kobicha", "gloss": "flirt-tea gold-brown" } }
       },
       "nando": {
@@ -110,6 +128,12 @@
         "$value": "#9e3d3f",
         "$description": "蘇芳 — sappanwood red; deepened cousin of 珊瑚/退紅 for links + warmth on paper (AA 5.3:1).",
         "$extensions": { "kon-iro": { "kanji": "蘇芳", "romaji": "suō", "gloss": "sappanwood red" } }
+      },
+      "akane": {
+        "$type": "color",
+        "$value": "#b7282e",
+        "$description": "茜色 — madder red; the deepened cousin of 韓紅 for danger / error on paper (AA 5.1:1 on ground, 5.5:1 on surface). Brighter than 蘇芳, so danger stays distinct from links + warmth.",
+        "$extensions": { "kon-iro": { "kanji": "茜色", "romaji": "akane-iro", "gloss": "madder red" } }
       },
       "nibi": {
         "$type": "color",

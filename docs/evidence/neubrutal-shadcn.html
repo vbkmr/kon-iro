@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  kon-iro neubrutal × shadcn/ui evidence. Stock shadcn/ui markup and class strings
+  (card, button variants, input, badge, dropdown menu), styled by real Tailwind v4
+  utilities (the @tailwindcss/browser runtime), with kon-iro mapped to shadcn's
+  variables. Left: washi without the adapter. Middle: washi with
+  kon-iro/neubrutal-shadcn.css. Right: kon with it.
+  Serve the repo root over HTTP, e.g.
+    python3 -m http.server 8137   →   http://localhost:8137/docs/evidence/neubrutal-shadcn.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kon-iro neubrutal · shadcn/ui adapter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../dist/kon-iro.css" />
+    <link rel="stylesheet" href="../../dist/neubrutal.css" />
+    <link rel="stylesheet" href="../../dist/neubrutal-shadcn.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      /* A typical shadcn/ui → kon-iro mapping (any app does its own). */
+      @theme inline {
+        --font-sans: var(--kon-font-sans);
+        --font-heading: var(--kon-font-jp);
+        --color-background: var(--kon-bg);
+        --color-foreground: var(--kon-text);
+        --color-card: var(--kon-surface);
+        --color-card-foreground: var(--kon-text);
+        --color-popover: var(--kon-surface-raised);
+        --color-popover-foreground: var(--kon-text);
+        --color-primary: var(--kon-accent);
+        --color-primary-foreground: var(--kon-on-accent);
+        --color-secondary: var(--kon-surface-raised);
+        --color-secondary-foreground: var(--kon-text);
+        --color-muted: var(--kon-surface);
+        --color-muted-foreground: var(--kon-text-muted);
+        --color-accent: var(--kon-surface-raised);
+        --color-accent-foreground: var(--kon-text);
+        --color-border: var(--kon-line);
+        --color-input: var(--kon-line-strong);
+        --color-ring: var(--kon-focus);
+        --radius-lg: var(--kon-radius-sm);
+        --radius-xl: var(--kon-radius-md);
+      }
+    </style>
+    <style>
+      body { margin: 0; background: #26262b; padding: 26px; font-family: var(--kon-font-sans); }
+      .intro { font: 13px/1.5 var(--kon-font-mono); color: #b9bcc0; margin: 0 0 18px; }
+      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .panel { background: var(--kon-bg); color: var(--kon-text); border-radius: 16px; padding: 22px; }
+      .label { font: 600 11.5px var(--kon-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--kon-text-muted); margin: 0 0 16px; }
+    </style>
+  </head>
+  <body>
+    <p class="intro">Stock shadcn/ui markup + real Tailwind v4 utilities · kon-iro/neubrutal-shadcn.css, no component edits</p>
+    <div class="grid">
+      <section class="panel" data-theme="washi"><p class="label">和紙 washi · without adapter</p><div class="slot"></div></section>
+      <section class="panel" data-theme="washi" data-kon-style="neubrutal"><p class="label">和紙 washi · with adapter</p><div class="slot"></div></section>
+      <section class="panel" data-kon-style="neubrutal"><p class="label">紺 kon · with adapter (calm)</p><div class="slot"></div></section>
+    </div>
+    <template id="tpl">
+      <div class="flex flex-col gap-6">
+        <div data-slot="card" class="group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)]">
+          <div data-slot="card-header" class="flex items-center justify-between gap-2 px-(--card-spacing)">
+            <div data-slot="card-title" class="font-heading text-base leading-snug font-medium">New expense</div>
+            <div data-slot="card-action"><span data-slot="badge" data-variant="secondary" class="inline-flex w-fit items-center justify-center rounded-full border border-transparent bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Monthly</span></div>
+          </div>
+          <div data-slot="card-content" class="flex flex-col gap-3 px-(--card-spacing)">
+            <input data-slot="input" value="Rent" class="h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base outline-none md:text-sm" />
+            <div class="flex flex-wrap gap-2">
+              <button data-slot="button" data-variant="default" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-primary px-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/80">Save</button>
+              <button data-slot="button" data-variant="outline" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium hover:bg-muted">Cancel</button>
+              <button data-slot="button" data-variant="ghost" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent px-2.5 text-sm font-medium hover:bg-muted">Ghost</button>
+            </div>
+          </div>
+        </div>
+        <div data-slot="dropdown-menu-content" class="w-48 overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10">
+          <div data-slot="dropdown-menu-label" class="px-1.5 py-1 text-xs font-medium text-muted-foreground">Theme</div>
+          <div data-slot="dropdown-menu-item" class="flex items-center gap-1.5 rounded-md bg-accent px-1.5 py-1 text-sm text-accent-foreground">System</div>
+          <div data-slot="dropdown-menu-item" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm">Kon</div>
+          <div data-slot="dropdown-menu-item" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm">Washi</div>
+        </div>
+      </div>
+    </template>
+    <script>
+      for (const slot of document.querySelectorAll(".slot")) slot.append(document.getElementById("tpl").content.cloneNode(true));
+      Promise.all([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(
+        () => (document.documentElement.dataset.ready = "1"),
+      );
+    </script>
+  </body>
+</html>

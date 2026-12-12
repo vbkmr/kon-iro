@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  kon-iro 0.1.0 → 0.2.0 evidence: before / after, side by side, per theme.
+  Serve the repo root over HTTP (the panels load ../../dist/kon-iro.css), e.g.
+    python3 -m http.server 8137   →   http://localhost:8137/docs/evidence/?theme=kon
+  ?theme=kon | washi shows one theme; no parameter shows both.
+  The PNGs next to this file were captured from this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kon-iro 0.1.0 → 0.2.0 · semantic token evidence</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px; background: #2a2a2e; color: #eee; font-family: ui-monospace, Menlo, monospace; }
+      body.washi { background: #cfcabd; color: #1b1b1b; }
+      h1 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+      p { font-size: 12px; margin: 0 0 16px; opacity: 0.8; }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+      iframe { width: 100%; border: 0; border-radius: 12px; display: block; background: transparent; }
+    </style>
+  </head>
+  <body>
+    <h1 id="h">kon-iro 0.1.0 → 0.2.0 · semantic token evidence</h1>
+    <p>Left: 0.1.0 (main). Right: this branch. Ratios are measured in the page from the loaded stylesheet.</p>
+    <div id="rows"></div>
+    <script>
+      const q = new URLSearchParams(location.search).get("theme");
+      const themes = q === "kon" || q === "washi" ? [q] : ["kon", "washi"];
+      if (themes.length === 1 && themes[0] === "washi") document.body.classList.add("washi");
+      const rows = document.getElementById("rows");
+      const frames = [];
+      for (const t of themes) {
+        const row = document.createElement("div");
+        row.className = "pair";
+        for (const v of ["before", "after"]) {
+          const f = document.createElement("iframe");
+          f.src = `panel.html?v=${v}&theme=${t}`;
+          f.title = `${v} · ${t}`;
+          row.appendChild(f);
+          frames.push(f);
+        }
+        rows.appendChild(row);
+      }
+      // Size each panel to its content once it reports ready.
+      const fit = () => {
+        for (const f of frames) {
+          const d = f.contentDocument;
+          if (d?.documentElement?.dataset.ready) f.style.height = d.documentElement.scrollHeight + "px";
+        }
+        const ready = frames.every((f) => f.contentDocument?.documentElement?.dataset.ready);
+        if (ready) {
+          window.RESULTS = frames.flatMap((f) => f.contentWindow.RESULTS || []);
+          document.documentElement.dataset.ready = "1";
+        }
+        return ready;
+      };
+      addEventListener("message", (e) => { if (e.data?.type === "kon-evidence-ready") fit(); });
+      const poll = setInterval(() => { if (fit()) clearInterval(poll); }, 200);
+    </script>
+  </body>
+</html>

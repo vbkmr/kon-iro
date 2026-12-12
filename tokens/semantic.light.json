@@ -5,13 +5,16 @@
     "surface":       { "$type": "color", "$value": "{color.palette.washi-raised}", "$description": "card / surface" },
     "surface-raised":{ "$type": "color", "$value": "#fdfaf1",                       "$description": "raised panel" },
     "line":          { "$type": "color", "$value": "{color.palette.washi-line}",   "$description": "border / hairline" },
+    "line-strong":   { "$type": "color", "$value": "{color.palette.ainezu}",       "$description": "form-control borders + UI boundaries (≥3:1, WCAG 1.4.11)" },
     "text":          { "$type": "color", "$value": "{color.palette.kon-deep}",     "$description": "indigo ink body text" },
     "text-muted":    { "$type": "color", "$value": "{color.palette.nibi}",         "$description": "meta / muted" },
     "link":          { "$type": "color", "$value": "{color.palette.suo}",          "$description": "links / readings" },
     "accent":        { "$type": "color", "$value": "{color.palette.kobicha}",      "$description": "primary accent" },
+    "on-accent":     { "$type": "color", "$value": "{color.palette.washi-raised}", "$description": "text / icons on an accent fill (≥4.5:1)" },
     "info":          { "$type": "color", "$value": "{color.palette.nando}",        "$description": "headings / informational" },
     "success":       { "$type": "color", "$value": "{color.palette.chitose}",      "$description": "strong / success" },
     "warm":          { "$type": "color", "$value": "{color.palette.suo}",          "$description": "warm literal accent" },
+    "danger":        { "$type": "color", "$value": "{color.palette.akane}",        "$description": "danger / error / destructive (≥4.5:1 on bg + surface)" },
     "focus":         { "$type": "color", "$value": "{color.palette.kobicha}",      "$description": "focus ring" }
   }
 }

@@ -44,8 +44,8 @@ jobs:
           mkdir -p _site
           # Ship the final colors as-is from /dist next to the page.
           cp -R dist _site/dist
-          # Rewrite the dev-time stylesheet path (../dist) to the published layout (dist/).
-          sed 's#\.\./dist/kon-iro\.css#dist/kon-iro.css#' docs/index.html > _site/index.html
+          # Rewrite the dev-time stylesheet paths (../dist) to the published layout (dist/).
+          sed 's#\.\./dist/#dist/#g' docs/index.html > _site/index.html
           # Skip Jekyll processing.
           touch _site/.nojekyll
           echo "Assembled site:" && ls -R _site
