@@ -169,6 +169,8 @@ fills and stacked (echo) headlines. It is bold on 和紙 washi and stays calm on
 紺 kon, where hard shadows would turn every card into a bright frame. Plain
 kon-iro is unchanged unless you load it.
 
+[![kon-iro neubrutal style: calm on 紺 kon (left), bold on 和紙 washi (right)](docs/screenshots/neubrutal.png)](docs/evidence/neubrutal.html)
+
 ```js
 import "kon-iro/css";
 import "kon-iro/neubrutal.css"; // after kon-iro/css
@@ -210,6 +212,8 @@ The premise behind each value is in
 `kon-iro/neubrutal-shadcn.css` applies the same look to stock shadcn/ui
 components through their `data-slot` and `data-variant` attributes, so you
 don't edit the component files:
+
+![Stock shadcn/ui components: washi without the adapter, washi with it, and kon with it](docs/screenshots/neubrutal-shadcn.png)
 
 ```css
 /* your global CSS, after Tailwind and your shadcn → kon-iro variable mapping */
