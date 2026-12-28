@@ -1,6 +1,6 @@
 {
   "name": "kon-iro",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "kon-iro 紺色 — a Japanese-traditional (和色) design theme. One package, two themes (紺 kon dark, 和紙 washi light) and two styles (plain, neubrutal): design tokens, CSS variables, a Tailwind preset and a shadcn/ui adapter.",
   "keywords": [
     "design-tokens",
