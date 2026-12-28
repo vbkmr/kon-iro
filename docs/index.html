@@ -24,7 +24,7 @@
     />
     <!-- Final colors come straight from /dist (CI assembles dist/ next to this page). -->
     <link rel="stylesheet" href="../dist/kon-iro.css" />
-    <!-- Opt-in neubrutal style, shown in the section of the same name. -->
+    <!-- Opt-in neubrutal style: the Style switch turns it on for the whole page. -->
     <link rel="stylesheet" href="../dist/neubrutal.css" />
     <style>
       * { box-sizing: border-box; }
@@ -50,13 +50,17 @@
       h1 { font-size: clamp(2.5rem, 10vw, 4rem); line-height: 1.1; margin: 0; }
       h1 .en { font-family: var(--kon-font-mono); font-size: 0.9rem; color: var(--kon-text-muted); display: block; margin-top: 0.6rem; letter-spacing: 0.1em; }
       .lead { color: var(--kon-text-muted); line-height: 1.7; margin: 1.4rem 0 2.4rem; max-width: var(--kon-measure-reading); }
-      .toggle {
-        font-family: var(--kon-font-mono); font-size: 0.8rem;
-        background: var(--kon-surface); color: var(--kon-text);
-        border: 1px solid var(--kon-line); border-radius: var(--kon-radius-sm);
+      .switches { display: grid; gap: 0.7rem; }
+      .switch { display: grid; grid-template-columns: 3.2rem auto; align-items: center; font-family: var(--kon-font-mono); font-size: 0.8rem; }
+      .switch-label { color: var(--kon-text-muted); }
+      .segments { display: grid; grid-template-columns: 1fr 1fr; background: var(--kon-surface); border: 1px solid var(--kon-line-strong); border-radius: var(--kon-radius-sm); }
+      .segments button {
+        font: inherit; color: var(--kon-text); background: none; border: 0;
+        border-radius: calc(var(--kon-radius-sm) - 2px);
         padding: 0.5rem 0.9rem; cursor: pointer; white-space: nowrap;
       }
-      .toggle:focus-visible { outline: 2px solid var(--kon-focus); outline-offset: 3px; }
+      .segments button[aria-pressed="true"] { background: var(--kon-accent); color: var(--kon-on-accent); }
+      .segments button:focus-visible { outline: 2px solid var(--kon-focus); outline-offset: 3px; }
       h2 { font-family: var(--kon-font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kon-info); margin: 3.4rem 0 0.3rem; }
       .section-note { color: var(--kon-text-muted); font-family: var(--kon-font-mono); font-size: 0.72rem; margin: 0 0 1.1rem; }
       .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
@@ -91,7 +95,7 @@
       footer a { color: var(--kon-link); }
       footer code { color: var(--kon-text); }
       .toast {
-        position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(140%);
+        position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(calc(100% + 3rem));
         background: var(--kon-surface-raised); color: var(--kon-text);
         border: 1px solid var(--kon-accent); border-radius: var(--kon-radius-sm);
         font-family: var(--kon-font-mono); font-size: 0.8rem; padding: 0.55rem 1rem;
@@ -101,6 +105,13 @@
       @media (prefers-reduced-motion: reduce) {
         *, body, .swatch, .toast { transition: none !important; }
       }
+      /* Style switch: the page's own pieces take the neubrutal look too. */
+      [data-kon-style="neubrutal"] :is(.segments, .swatch, .card, .toast) { border: var(--kon-nb-line) solid var(--kon-nb-ink); }
+      [data-kon-style="neubrutal"] :is(.segments, .swatch) { box-shadow: var(--kon-nb-shadow-sm); }
+      [data-kon-style="neubrutal"] :is(.card, .toast) { box-shadow: var(--kon-nb-shadow); }
+      [data-kon-style="neubrutal"] .segments button[aria-pressed="true"] { background: var(--kon-nb-fill); color: var(--kon-nb-on-fill); font-weight: 700; }
+      [data-kon-style="neubrutal"] .chip { border-bottom: var(--kon-nb-line) solid var(--kon-nb-ink); }
+      [data-kon-style="neubrutal"] .swatches { gap: 1rem; }
       .nb-demo { margin-bottom: 8px; }
       .nb-echo { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; }
       .nb-card { padding: 20px; display: grid; gap: 10px; max-width: 520px; }
@@ -113,16 +124,31 @@
       <div class="row">
         <div>
           <p class="eyebrow">和色 design theme</p>
-          <h1>紺色<span class="en">kon-iro</span></h1>
+          <h1><span data-kon-echo="紺色">紺色</span><span class="en">kon-iro</span></h1>
         </div>
-        <button class="toggle" id="toggle" aria-label="Toggle between 紺 (dark) and 和紙 (light) themes">◐ 紺 / 和紙</button>
+        <div class="switches">
+          <div class="switch" role="group" aria-labelledby="theme-label">
+            <span class="switch-label" id="theme-label">Theme</span>
+            <div class="segments">
+              <button type="button" data-set-theme="kon" aria-pressed="true">紺 kon</button>
+              <button type="button" data-set-theme="washi" aria-pressed="false">和紙 washi</button>
+            </div>
+          </div>
+          <div class="switch" role="group" aria-labelledby="style-label">
+            <span class="switch-label" id="style-label">Style</span>
+            <div class="segments">
+              <button type="button" data-set-style="plain" aria-pressed="true">Plain</button>
+              <button type="button" data-set-style="neubrutal" aria-pressed="false">Neubrutal</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <p class="lead">
         Deep indigo on dark, warm washi-paper on light — a small palette and type
         system drawn from the traditional Japanese colors of 和紙 (handmade paper)
-        and 和菓子 (seasonal sweets). Toggle the theme, and click any swatch to copy
-        its hex.
+        and 和菓子 (seasonal sweets). Two themes, two styles: switch either one above
+        (neubrutal is boldest on 和紙), and click any swatch to copy its hex.
       </p>
 
       <h2>Semantic tokens · <span id="theme-name">紺 kon</span></h2>
@@ -145,7 +171,7 @@
       <h2>Neubrutal style · opt-in</h2>
       <p class="section-note">
         <code>kon-iro/neubrutal.css</code> with <code>data-kon-style="neubrutal"</code>: ink outlines,
-        hard shadows and stacked type. Toggle the theme: bold on 和紙, calm on 紺.
+        hard shadows and stacked type. Bold on 和紙, calm on 紺. This demo is always neubrutal.
       </p>
       <div data-kon-style="neubrutal" class="nb-demo">
         <h3 class="nb-echo" data-kon-echo="紺色 kon-iro">紺色 kon-iro</h3>
@@ -282,32 +308,47 @@
         }
       });
 
-      // ── theme toggle (persisted) ────────────────────────────────
+      // ── theme and style switches (persisted) ────────────────────────────────
       const THEMES = { kon: "紺 kon", washi: "和紙 washi" };
+      const press = (key, value) => {
+        for (const b of document.querySelectorAll(".segments button")) {
+          if (key in b.dataset) b.setAttribute("aria-pressed", String(b.dataset[key] === value));
+        }
+      };
+      function applyStyle(name) {
+        if (name === "neubrutal") html.dataset.konStyle = "neubrutal";
+        else delete html.dataset.konStyle;
+        press("setStyle", name);
+        try { localStorage.setItem("kon-iro-style", name); } catch {}
+      }
       function applyTheme(name) {
         html.dataset.theme = name;
+        press("setTheme", name);
         document.getElementById("theme-name").textContent = THEMES[name];
         renderSemantic();
         renderPalette();
         try { localStorage.setItem("kon-iro-theme", name); } catch {}
       }
-      // Precedence: ?theme= deep-link → saved preference → default 紺.
-      const urlTheme = new URLSearchParams(location.search).get("theme");
-      if (urlTheme === "kon" || urlTheme === "washi") {
-        html.dataset.theme = urlTheme;
-      } else {
+      // Precedence: ?theme= / ?style= deep-link → saved preference → default (first value).
+      function initial(key, values) {
+        const fromUrl = new URLSearchParams(location.search).get(key);
+        if (values.includes(fromUrl)) return fromUrl;
         try {
-          const saved = localStorage.getItem("kon-iro-theme");
-          if (saved === "kon" || saved === "washi") html.dataset.theme = saved;
+          const saved = localStorage.getItem(`kon-iro-${key}`);
+          if (values.includes(saved)) return saved;
         } catch {}
+        return values[0];
       }
 
-      document.getElementById("toggle").addEventListener("click", () => {
-        applyTheme(html.dataset.theme === "washi" ? "kon" : "washi");
+      document.querySelector(".switches").addEventListener("click", (e) => {
+        const { setTheme, setStyle } = e.target.closest("button")?.dataset ?? {};
+        if (setTheme) applyTheme(setTheme);
+        if (setStyle) applyStyle(setStyle);
       });
 
       // initial paint
-      applyTheme(html.dataset.theme === "washi" ? "washi" : "kon");
+      applyStyle(initial("style", ["plain", "neubrutal"]));
+      applyTheme(initial("theme", ["kon", "washi"]));
     </script>
   </body>
 </html>

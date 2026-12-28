@@ -8,6 +8,20 @@
 warm washi-paper on light — a small, opinionated palette and type system you can
 drop into any web or app project.
 
+**One package, two themes, two styles.** Pick a theme, pick a style; all four
+combinations work.
+
+| | 紺 `kon` — dark (default) | 和紙 `washi` — light |
+|---|---|---|
+| **Plain** (default) | indigo ground, quiet hairlines | washi-paper ground, quiet hairlines |
+| **[Neubrutal](#neubrutal-style-opt-in)** (opt-in) | calm: thin ink outlines, no hard shadows | bold: thick ink outlines, hard offset shadows, stacked headlines |
+
+- **Theme:** follows the OS preference, or set `data-theme="kon"` / `data-theme="washi"`
+  on `<html>` to use just one.
+- **Style:** plain needs only `kon-iro/css`. For neubrutal, also import
+  `kon-iro/neubrutal.css` and set `data-kon-style="neubrutal"`. There is a
+  [shadcn/ui adapter](#with-shadcnui) too.
+
 > 紺色 (_kon-iro_) is the deep indigo at the heart of this theme. The palette is
 > drawn from the 和色 — the traditional Japanese colors found in 和紙 (_washi_,
 > handmade paper) and 和菓子 (_wagashi_, the seasonal sweets) — each token keeping
@@ -17,11 +31,18 @@ Extracted from the [一日一語 / ichinichi-ichigo](https://github.com/vbkmr/ic
 project and generalized into reusable design tokens.
 
 **▶ Live palette: [vbkmr.github.io/kon-iro](https://vbkmr.github.io/kon-iro/)** — browse
-every 和色 in both themes and click any swatch to copy its hex.
+every 和色, switch theme and style, and click any swatch to copy its hex.
+See it in [neubrutal on washi](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal).
+
+### Plain
 
 | 紺 `kon` — dark (default) | 和紙 `washi` — light |
 |:---:|:---:|
-| [![kon-iro 紺 dark theme](docs/screenshots/kon-dark.png)](https://vbkmr.github.io/kon-iro/?theme=kon) | [![kon-iro 和紙 light theme](docs/screenshots/washi-light.png)](https://vbkmr.github.io/kon-iro/?theme=washi) |
+| [![kon-iro 紺 dark theme](docs/screenshots/kon-dark.png)](https://vbkmr.github.io/kon-iro/?theme=kon&style=plain) | [![kon-iro 和紙 light theme](docs/screenshots/washi-light.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=plain) |
+
+### Neubrutal
+
+[![kon-iro neubrutal style: calm on 紺 kon (left), bold on 和紙 washi (right)](docs/screenshots/neubrutal.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal)
 
 ---
 
@@ -167,9 +188,7 @@ importable too: `import palette from "kon-iro/tokens/palette.json" with { type: 
 An optional second look: ink outlines, hard unblurred offset shadows, sticker
 fills and stacked (echo) headlines. It is bold on 和紙 washi and stays calm on
 紺 kon, where hard shadows would turn every card into a bright frame. Plain
-kon-iro is unchanged unless you load it.
-
-[![kon-iro neubrutal style: calm on 紺 kon (left), bold on 和紙 washi (right)](docs/screenshots/neubrutal.png)](docs/evidence/neubrutal.html)
+kon-iro is unchanged unless you load it. ([Screenshot](#neubrutal) above.)
 
 ```js
 import "kon-iro/css";
@@ -370,7 +389,7 @@ React Native) later.
 - [x] WCAG AA contrast audit for every text/accent-on-ground pairing (`npm run check:contrast`)
 - [x] Danger, on-accent and line-strong tokens; calmer 黄土 accent on kon; JS / TS entry point
 - [x] Opt-in neubrutal style (`kon-iro/neubrutal.css`) and its shadcn/ui adapter
-- [ ] Publish `0.3.0` to npm (via a GitHub Release `v0.3.0`)
+- [x] Publish `0.3.0` to npm
 - [ ] Tailwind v4 export (`@theme` CSS) alongside the v3 preset
 - [ ] Native token outputs (SwiftUI, Compose, React Native)
 - [ ] Optional headless components
