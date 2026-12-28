@@ -4,12 +4,23 @@
 [![provenance](https://img.shields.io/badge/provenance-signed-11213f)](https://www.npmjs.com/package/kon-iro#provenance)
 [![license: MIT](https://img.shields.io/npm/l/kon-iro?color=11213f)](LICENSE)
 
-**A Japanese-traditional (和色 _wairo_) design theme.** Deep indigo on dark,
-warm washi-paper on light — a small, opinionated palette and type system you can
-drop into any web or app project.
+| 紺 `kon` — dark (default) | 和紙 `washi` — light |
+|:---:|:---:|
+| [![kon-iro 紺 dark theme](docs/screenshots/kon-dark.png)](https://vbkmr.github.io/kon-iro/?theme=kon&style=plain) | [![kon-iro 和紙 light theme](docs/screenshots/washi-light.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=plain) |
 
-**One package, two themes, two styles.** Pick a theme, pick a style; all four
-combinations work.
+[![kon-iro neubrutal style: calm on 紺 kon (left), bold on 和紙 washi (right)](docs/screenshots/neubrutal.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal)
+
+**A Japanese-traditional (和色 _wairo_) design theme.** One package, two themes
+(紺 kon, 和紙 washi), two styles (plain, [neubrutal](#neubrutal-style-opt-in)).
+
+**▶ [Try all four combinations live](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal)**
+· [Install](#install) · [Tokens](#semantic-tokens) · [shadcn/ui](#with-shadcnui)
+
+---
+
+## Two themes, two styles
+
+Pick a theme, pick a style; all four combinations work.
 
 | | 紺 `kon` — dark (default) | 和紙 `washi` — light |
 |---|---|---|
@@ -22,6 +33,15 @@ combinations work.
   `kon-iro/neubrutal.css` and set `data-kon-style="neubrutal"`. There is a
   [shadcn/ui adapter](#with-shadcnui) too.
 
+The two themes at a glance:
+
+| | ground | text | accent |
+|---|---|---|---|
+| **紺 `kon`** (dark, default) | 鉄紺 `#0b1430` | 練色 `#f0e8d6` | 黄土色 `#c39143` |
+| **和紙 `washi`** (light) | 生成り `#efe7d3` | 鉄紺 `#0b1430` | 媚茶 `#6a5d21` |
+
+## The 和色 palette
+
 > 紺色 (_kon-iro_) is the deep indigo at the heart of this theme. The palette is
 > drawn from the 和色 — the traditional Japanese colors found in 和紙 (_washi_,
 > handmade paper) and 和菓子 (_wagashi_, the seasonal sweets) — each token keeping
@@ -29,34 +49,6 @@ combinations work.
 
 Extracted from the [一日一語 / ichinichi-ichigo](https://github.com/vbkmr/ichinichi-ichigo)
 project and generalized into reusable design tokens.
-
-**▶ Live palette: [vbkmr.github.io/kon-iro](https://vbkmr.github.io/kon-iro/)** — browse
-every 和色, switch theme and style, and click any swatch to copy its hex.
-See it in [neubrutal on washi](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal).
-
-### Plain
-
-| 紺 `kon` — dark (default) | 和紙 `washi` — light |
-|:---:|:---:|
-| [![kon-iro 紺 dark theme](docs/screenshots/kon-dark.png)](https://vbkmr.github.io/kon-iro/?theme=kon&style=plain) | [![kon-iro 和紙 light theme](docs/screenshots/washi-light.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=plain) |
-
-### Neubrutal
-
-[![kon-iro neubrutal style: calm on 紺 kon (left), bold on 和紙 washi (right)](docs/screenshots/neubrutal.png)](https://vbkmr.github.io/kon-iro/?theme=washi&style=neubrutal)
-
----
-
-## Two themes
-
-| | ground | text | accent |
-|---|---|---|---|
-| **紺 `kon`** (dark, default) | 鉄紺 `#0b1430` | 練色 `#f0e8d6` | 黄土色 `#c39143` |
-| **和紙 `washi`** (light) | 生成り `#efe7d3` | 鉄紺 `#0b1430` | 媚茶 `#6a5d21` |
-
-Dark 紺 is the default. Light 和紙 turns on with `data-theme="washi"` on `<html>`,
-or automatically from the OS preference.
-
-## The 和色 palette
 
 | 和色 | romaji | hex | role |
 |---|---|---|---|
@@ -188,7 +180,8 @@ importable too: `import palette from "kon-iro/tokens/palette.json" with { type: 
 An optional second look: ink outlines, hard unblurred offset shadows, sticker
 fills and stacked (echo) headlines. It is bold on 和紙 washi and stays calm on
 紺 kon, where hard shadows would turn every card into a bright frame. Plain
-kon-iro is unchanged unless you load it. ([Screenshot](#neubrutal) above.)
+kon-iro is unchanged unless you load it. It's pictured at the
+top of this page.
 
 ```js
 import "kon-iro/css";

@@ -73,6 +73,7 @@
       .swatch:hover { transform: translateY(-2px); border-color: var(--kon-accent); }
       .swatch:focus-visible { outline: 2px solid var(--kon-focus); outline-offset: 2px; }
       .chip { height: 66px; width: 100%; display: block; }
+      .swatch .meta, .swatch .meta > span { display: block; }
       .swatch .meta { padding: 0.6rem 0.7rem 0.7rem; }
       .swatch .ja { font-size: 1.05rem; line-height: 1.2; }
       .swatch .ro { font-family: var(--kon-font-mono); font-size: 0.68rem; color: var(--kon-text-muted); margin-top: 0.1rem; }
@@ -156,7 +157,7 @@
       <div class="swatches" id="semantic"></div>
 
       <h2>和色 palette</h2>
-      <p class="section-note">The raw cultural layer — 20 traditional colors, each kept with its kanji &amp; romaji.</p>
+      <p class="section-note">The raw cultural layer — 21 traditional colors, each kept with its kanji &amp; romaji.</p>
       <div class="swatches" id="palette"></div>
 
       <h2>Semantic preview</h2>
@@ -213,7 +214,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script type="module">
-      // 20 raw 和色, each [kanji, romaji, css-var, role]. Hex is read from the
+      // 21 raw 和色, each [kanji, romaji, css-var, role]. Hex is read from the
       // loaded dist stylesheet at runtime, so it is always the final /dist value.
       const PALETTE = [
         ["鉄紺", "tetsukon", "--kon-wa-kon-deep", "page ground (dark)"],
@@ -349,6 +350,9 @@
       // initial paint
       applyStyle(initial("style", ["plain", "neubrutal"]));
       applyTheme(initial("theme", ["kon", "washi"]));
+      // Safari can run this module before the stylesheets load, which leaves the
+      // hex values empty: read them again once everything is in.
+      addEventListener("load", () => { renderSemantic(); renderPalette(); });
     </script>
   </body>
 </html>
